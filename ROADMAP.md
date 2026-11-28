@@ -35,7 +35,7 @@ the order can change when users show us something more urgent.
 | M16. Every language, every way in | alongside each parser | released in 0.3.0; #174 closes once its C packages are on the release page |
 | M13. JavaScript diagnostics and incremental parsing | late 2027 | released in 0.3.0 |
 | M17. Release gates and the real web | November 2026 | released in 0.3.0 |
-| M18. Parsec upstream | with Netweir's next release | under way: the parser is written here, and Netweir builds on Parsec's crates on its `main`; done when a Netweir release ships on them |
+| M18. Parsec upstream | November 2026 | done: the parser is written here, and Netweir 0.12.0 ships on Parsec 0.3.1's crates |
 
 
 ## M0. Foundations
