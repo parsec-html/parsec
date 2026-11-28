@@ -496,7 +496,7 @@ page.
 | M16 | [JavaScript and XML in every binding](https://github.com/parsec-html/parsec/milestone/18) | done in 0.3.0 |
 | M13 | [JavaScript diagnostics and incremental parsing](https://github.com/parsec-html/parsec/milestone/15?closed=1) | done |
 | M17 | [Release gates and the real web](https://github.com/parsec-html/parsec/milestone/22?closed=1) | done |
-| M18 | [Parsec upstream](https://github.com/parsec-html/parsec/milestone/23) | under way |
+| M18 | [Parsec upstream](https://github.com/parsec-html/parsec/milestone/23) | done: Netweir 0.12.0 ships on Parsec 0.3.1 |
 
 "Done" means it's merged with its tests and in a release; everything
 marked done is in 0.3.1 or earlier. "Under way" means part of it is in
