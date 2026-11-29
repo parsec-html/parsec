@@ -102,6 +102,8 @@ doc.encodingConfidence;  // "certain" or "tentative", as the HTML Standard says
 Streamed, with the same result however the bytes are cut:
 
 ```js
+const res = await fetch(url);
+const charset = /charset=([^;]+)/i.exec(res.headers.get("content-type") ?? "")?.[1];
 const parser = new ByteParser({ transportEncoding: charset });
 for await (const chunk of res.body) parser.feed(chunk);
 const doc = parser.finish();
