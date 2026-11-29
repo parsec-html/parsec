@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 description = "XML for Parsec: XML 1.0 and Namespaces, non-validating, with entity expansion capped, nothing ever fetched, and a span on every node."
 repository.workspace = true
+homepage.workspace = true
 license.workspace = true
 readme = "../../README.md"
 keywords = ["xml", "parser", "namespaces", "dom", "serializer"]

@@ -29,8 +29,9 @@ classifiers = [
 dynamic = ["version"]
 
 [project.urls]
-Homepage = "https://github.com/parsec-html/parsec"
-Documentation = "https://github.com/parsec-html/parsec/wiki/Python"
+Homepage = "https://parsec.tools"
+Documentation = "https://docs.parsec.tools/python/"
+Repository = "https://github.com/parsec-html/parsec"
 Issues = "https://github.com/parsec-html/parsec/issues"
 
 [tool.maturin]

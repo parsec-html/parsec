@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 description = "Bytes into Parsec: the HTML Standard's encoding sniffing over the WHATWG Encoding Standard's encodings."
 repository.workspace = true
+homepage.workspace = true
 license.workspace = true
 readme = "../../README.md"
 keywords = ["html", "encoding", "charset", "whatwg", "parser"]

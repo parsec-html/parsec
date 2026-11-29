@@ -34,6 +34,7 @@ if (command === "platform" && args.length === 3) {
     description: `${main.name} built for ${platform}: npm installs it with ${main.name} on that platform.`,
     license: main.license,
     repository: { ...main.repository, directory: "bindings/node" },
+    homepage: main.homepage,
     os: [os],
     cpu: [cpu],
     ...(os === "linux" && { libc: [abi === "musl" ? "musl" : "glibc"] }),

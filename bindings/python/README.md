@@ -258,5 +258,5 @@ pytest tests
 python bench.py   # after bench/fetch-pages.sh and pip install selectolax
 ```
 
-The [Python page](https://github.com/parsec-html/parsec/wiki/Python) on
-the wiki has the whole API.
+The [Python page](https://docs.parsec.tools/python/) in the docs has the
+whole API.

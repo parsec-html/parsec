@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 description = "CSS Syntax Level 3 for Parsec: tokenizer, parser, An+B and serialization, tested against css-parsing-tests."
 repository.workspace = true
+homepage.workspace = true
 license.workspace = true
 readme = "../../README.md"
 keywords = ["css", "parser", "tokenizer", "stylesheet", "css-syntax"]
