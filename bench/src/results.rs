@@ -27,37 +27,52 @@ pub fn record(bench: &str, source: &str, bytes: usize, parser: &str, metric: &st
     }));
 }
 
+/// Where `--json` asked for the figures, and the arguments the run had.
+static TARGET: Mutex<Option<(String, Vec<String>)>> = Mutex::new(None);
+
 /// Writes the figures to its path when it's dropped at the end of
 /// `main`, whichever mode ran and wherever it returned.
-pub struct Output {
-    pub path: Option<String>,
-    pub args: Vec<String>,
+pub struct Output;
+
+impl Output {
+    pub fn new(path: Option<String>, args: Vec<String>) -> Output {
+        *TARGET.lock().unwrap() = path.map(|p| (p, args));
+        Output
+    }
 }
 
 impl Drop for Output {
     fn drop(&mut self) {
-        let Some(path) = &self.path else { return };
-        let json = serde_json::json!({
-            "schema": SCHEMA,
-            "date": run(&["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"]),
-            "args": self.args,
-            "commit": env!("PARSEC_COMMIT"),
-            "rustc": env!("RUSTC_VERSION"),
-            "machine": machine(),
-            "load_average": load_average(),
-            "versions": {
-                "lexbor": env!("LEXBOR_VERSION"),
-                "html5ever": env!("HTML5EVER_VERSION"),
-                "ada": env!("ADA_VERSION"),
-                "cssparser": env!("CSSPARSER_VERSION"),
-                "oxc_parser": env!("OXC_VERSION"),
-                "swc_ecma_parser": env!("SWC_VERSION"),
-            },
-            "figures": *FIGURES.lock().unwrap(),
-        });
-        std::fs::write(path, serde_json::to_string_pretty(&json).unwrap() + "\n")
-            .unwrap_or_else(|e| panic!("writing {path}: {e}"));
+        write();
     }
+}
+
+/// Writes the figures now, for a run about to end with
+/// `std::process::exit`, which skips `Output`'s drop. Writes once.
+pub fn write() {
+    let Some((path, args)) = TARGET.lock().unwrap().take() else {
+        return;
+    };
+    let json = serde_json::json!({
+        "schema": SCHEMA,
+        "date": run(&["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"]),
+        "args": args,
+        "commit": env!("PARSEC_COMMIT"),
+        "rustc": env!("RUSTC_VERSION"),
+        "machine": machine(),
+        "load_average": load_average(),
+        "versions": {
+            "lexbor": env!("LEXBOR_VERSION"),
+            "html5ever": env!("HTML5EVER_VERSION"),
+            "ada": env!("ADA_VERSION"),
+            "cssparser": env!("CSSPARSER_VERSION"),
+            "oxc_parser": env!("OXC_VERSION"),
+            "swc_ecma_parser": env!("SWC_VERSION"),
+        },
+        "figures": *FIGURES.lock().unwrap(),
+    });
+    std::fs::write(&path, serde_json::to_string_pretty(&json).unwrap() + "\n")
+        .unwrap_or_else(|e| panic!("writing {path}: {e}"));
 }
 
 /// A command's output, trimmed, or "" if it didn't run.

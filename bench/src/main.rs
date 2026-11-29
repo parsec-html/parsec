@@ -254,10 +254,7 @@ fn main() {
         args.remove(i);
         args.remove(i)
     });
-    let _output = results::Output {
-        path: json,
-        args: args.clone(),
-    };
+    let _output = results::Output::new(json, args.clone());
     if let [flag, which, page] = args.as_slice()
         && flag == "--one"
     {
