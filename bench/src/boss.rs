@@ -1179,6 +1179,25 @@ pub fn run(args: &[String]) {
             continue;
         }
         failed |= crashes + timeouts + refused + empty > 0;
+        let src = format!("{} pages", batch.pages);
+        crate::results::record(
+            "boss",
+            &src,
+            0,
+            TOOLS[tool],
+            "seconds_per_1000_pages",
+            total * per_1000,
+        );
+        crate::results::record("boss", &src, 0, TOOLS[tool], "slowest_seconds", slowest);
+        crate::results::record("boss", &src, 0, TOOLS[tool], "peak_bytes", rss);
+        for (metric, n) in [
+            ("crashes", crashes),
+            ("timeouts", timeouts),
+            ("refused", refused),
+            ("no_document", empty),
+        ] {
+            crate::results::record("boss", &src, 0, TOOLS[tool], metric, n as f64);
+        }
         println!(
             "{:<12} {:>15.2} {:>11.3} s {:>7.0} MB {:>8} {:>9} {:>8} {:>12}",
             TOOLS[tool],

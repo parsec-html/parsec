@@ -1,0 +1,751 @@
+{
+  "args": [
+    "js"
+  ],
+  "commit": "72d32f0",
+  "date": "2026-11-29T05:49:57Z",
+  "figures": [
+    {
+      "bench": "js",
+      "bytes": 536016,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "react-dom-19.2.0.js",
+      "value": 0.001636541
+    },
+    {
+      "bench": "js",
+      "bytes": 536016,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "react-dom-19.2.0.js",
+      "value": 2858930.0
+    },
+    {
+      "bench": "js",
+      "bytes": 536016,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "react-dom-19.2.0.js",
+      "value": 0.001867125
+    },
+    {
+      "bench": "js",
+      "bytes": 536016,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "react-dom-19.2.0.js",
+      "value": 4183656.0
+    },
+    {
+      "bench": "js",
+      "bytes": 536016,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "react-dom-19.2.0.js",
+      "value": 0.003879458
+    },
+    {
+      "bench": "js",
+      "bytes": 536016,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "react-dom-19.2.0.js",
+      "value": 5128376.0
+    },
+    {
+      "bench": "js",
+      "bytes": 626216,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "three-0.181.0.mjs",
+      "value": 0.001636792
+    },
+    {
+      "bench": "js",
+      "bytes": 626216,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "three-0.181.0.mjs",
+      "value": 3326426.0
+    },
+    {
+      "bench": "js",
+      "bytes": 626216,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "three-0.181.0.mjs",
+      "value": 0.001624458
+    },
+    {
+      "bench": "js",
+      "bytes": 626216,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "three-0.181.0.mjs",
+      "value": 4184268.0
+    },
+    {
+      "bench": "js",
+      "bytes": 626216,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "three-0.181.0.mjs",
+      "value": 0.003369084
+    },
+    {
+      "bench": "js",
+      "bytes": 626216,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "three-0.181.0.mjs",
+      "value": 5355240.0
+    },
+    {
+      "bench": "js",
+      "bytes": 9112572,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "typescript-5.9.3.js",
+      "value": 0.025138125
+    },
+    {
+      "bench": "js",
+      "bytes": 9112572,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "typescript-5.9.3.js",
+      "value": 44417850.0
+    },
+    {
+      "bench": "js",
+      "bytes": 9112572,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "typescript-5.9.3.js",
+      "value": 0.026044
+    },
+    {
+      "bench": "js",
+      "bytes": 9112572,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "typescript-5.9.3.js",
+      "value": 67115208.0
+    },
+    {
+      "bench": "js",
+      "bytes": 9112572,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "typescript-5.9.3.js",
+      "value": 0.059667833
+    },
+    {
+      "bench": "js",
+      "bytes": 9112572,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "typescript-5.9.3.js",
+      "value": 90521240.0
+    },
+    {
+      "bench": "js",
+      "bytes": 8067,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-html <script>",
+      "value": 0.000012333
+    },
+    {
+      "bench": "js",
+      "bytes": 8067,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "wikipedia-html <script>",
+      "value": 78860.0
+    },
+    {
+      "bench": "js",
+      "bytes": 8067,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "wikipedia-html <script>",
+      "value": 0.000011833
+    },
+    {
+      "bench": "js",
+      "bytes": 8067,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "wikipedia-html <script>",
+      "value": 82020.0
+    },
+    {
+      "bench": "js",
+      "bytes": 8067,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "wikipedia-html <script>",
+      "value": 0.000040042
+    },
+    {
+      "bench": "js",
+      "bytes": 8067,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "wikipedia-html <script>",
+      "value": 67408.0
+    },
+    {
+      "bench": "js",
+      "bytes": 7560,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-population <script>",
+      "value": 0.000011917
+    },
+    {
+      "bench": "js",
+      "bytes": 7560,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "wikipedia-population <script>",
+      "value": 74072.0
+    },
+    {
+      "bench": "js",
+      "bytes": 7560,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "wikipedia-population <script>",
+      "value": 0.000011542
+    },
+    {
+      "bench": "js",
+      "bytes": 7560,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "wikipedia-population <script>",
+      "value": 82020.0
+    },
+    {
+      "bench": "js",
+      "bytes": 7560,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "wikipedia-population <script>",
+      "value": 0.000038625
+    },
+    {
+      "bench": "js",
+      "bytes": 7560,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "wikipedia-population <script>",
+      "value": 65120.0
+    },
+    {
+      "bench": "js",
+      "bytes": 341,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "mdn-html <script>",
+      "value": 1.042e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 341,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "mdn-html <script>",
+      "value": 3992.0
+    },
+    {
+      "bench": "js",
+      "bytes": 341,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "mdn-html <script>",
+      "value": 7.92e-7
+    },
+    {
+      "bench": "js",
+      "bytes": 341,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "mdn-html <script>",
+      "value": 16416.0
+    },
+    {
+      "bench": "js",
+      "bytes": 341,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "mdn-html <script>",
+      "value": 2.375e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 341,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "mdn-html <script>",
+      "value": 7392.0
+    },
+    {
+      "bench": "js",
+      "bytes": 3524,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bbc-news <script>",
+      "value": 9.041e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 3524,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "bbc-news <script>",
+      "value": 37944.0
+    },
+    {
+      "bench": "js",
+      "bytes": 3524,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "bbc-news <script>",
+      "value": 8.333e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 3524,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "bbc-news <script>",
+      "value": 131248.0
+    },
+    {
+      "bench": "js",
+      "bytes": 3524,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "bbc-news <script>",
+      "value": 0.000024833
+    },
+    {
+      "bench": "js",
+      "bytes": 3524,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "bbc-news <script>",
+      "value": 41528.0
+    },
+    {
+      "bench": "js",
+      "bytes": 6925,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "stackoverflow <script>",
+      "value": 0.000013542
+    },
+    {
+      "bench": "js",
+      "bytes": 6925,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "stackoverflow <script>",
+      "value": 77172.0
+    },
+    {
+      "bench": "js",
+      "bytes": 6925,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "stackoverflow <script>",
+      "value": 0.000012458
+    },
+    {
+      "bench": "js",
+      "bytes": 6925,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "stackoverflow <script>",
+      "value": 246240.0
+    },
+    {
+      "bench": "js",
+      "bytes": 6925,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "stackoverflow <script>",
+      "value": 0.000036833
+    },
+    {
+      "bench": "js",
+      "bytes": 6925,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "stackoverflow <script>",
+      "value": 73120.0
+    },
+    {
+      "bench": "js",
+      "bytes": 1270,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "python-stdtypes <script>",
+      "value": 3.333e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 1270,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "python-stdtypes <script>",
+      "value": 13536.0
+    },
+    {
+      "bench": "js",
+      "bytes": 1270,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "python-stdtypes <script>",
+      "value": 2.666e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 1270,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "python-stdtypes <script>",
+      "value": 32832.0
+    },
+    {
+      "bench": "js",
+      "bytes": 1270,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "python-stdtypes <script>",
+      "value": 8.709e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 1270,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "python-stdtypes <script>",
+      "value": 19208.0
+    },
+    {
+      "bench": "js",
+      "bytes": 982746,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nytimes <script>",
+      "value": 0.001957875
+    },
+    {
+      "bench": "js",
+      "bytes": 982746,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "nytimes <script>",
+      "value": 6019136.0
+    },
+    {
+      "bench": "js",
+      "bytes": 982746,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "nytimes <script>",
+      "value": 0.002158334
+    },
+    {
+      "bench": "js",
+      "bytes": 982746,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "nytimes <script>",
+      "value": 6363288.0
+    },
+    {
+      "bench": "js",
+      "bytes": 982746,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "nytimes <script>",
+      "value": 0.00555575
+    },
+    {
+      "bench": "js",
+      "bytes": 982746,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "nytimes <script>",
+      "value": 6906472.0
+    },
+    {
+      "bench": "js",
+      "bytes": 40176,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "reddit-programming <script>",
+      "value": 0.00018025
+    },
+    {
+      "bench": "js",
+      "bytes": 40176,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "reddit-programming <script>",
+      "value": 619140.0
+    },
+    {
+      "bench": "js",
+      "bytes": 40176,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "reddit-programming <script>",
+      "value": 0.000157916
+    },
+    {
+      "bench": "js",
+      "bytes": 40176,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "reddit-programming <script>",
+      "value": 1098740.0
+    },
+    {
+      "bench": "js",
+      "bytes": 40176,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "reddit-programming <script>",
+      "value": 0.00046825
+    },
+    {
+      "bench": "js",
+      "bytes": 40176,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "reddit-programming <script>",
+      "value": 832896.0
+    },
+    {
+      "bench": "js",
+      "bytes": 252414,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "ebay <script>",
+      "value": 0.000408709
+    },
+    {
+      "bench": "js",
+      "bytes": 252414,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "ebay <script>",
+      "value": 2020904.0
+    },
+    {
+      "bench": "js",
+      "bytes": 252414,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "ebay <script>",
+      "value": 0.000425709
+    },
+    {
+      "bench": "js",
+      "bytes": 252414,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "ebay <script>",
+      "value": 2359648.0
+    },
+    {
+      "bench": "js",
+      "bytes": 252414,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "ebay <script>",
+      "value": 0.001277
+    },
+    {
+      "bench": "js",
+      "bytes": 252414,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "ebay <script>",
+      "value": 1902784.0
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "whatwg-parsing <script>",
+      "value": 5e-7
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "whatwg-parsing <script>",
+      "value": 2284.0
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "whatwg-parsing <script>",
+      "value": 4.58e-7
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "whatwg-parsing <script>",
+      "value": 16416.0
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "whatwg-parsing <script>",
+      "value": 1.208e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "whatwg-parsing <script>",
+      "value": 4592.0
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "whatwg-full <script>",
+      "value": 5e-7
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "whatwg-full <script>",
+      "value": 2284.0
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "whatwg-full <script>",
+      "value": 4.58e-7
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "whatwg-full <script>",
+      "value": 16416.0
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "whatwg-full <script>",
+      "value": 1.208e-6
+    },
+    {
+      "bench": "js",
+      "bytes": 162,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "whatwg-full <script>",
+      "value": 4592.0
+    },
+    {
+      "bench": "js",
+      "bytes": 11578151,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "all",
+      "value": 0.031010500000000003
+    },
+    {
+      "bench": "js",
+      "bytes": 11578151,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "all",
+      "value": 44417850.0
+    },
+    {
+      "bench": "js",
+      "bytes": 11578151,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "all",
+      "value": 0.032326082000000006
+    },
+    {
+      "bench": "js",
+      "bytes": 11578151,
+      "metric": "peak_bytes",
+      "parser": "oxc",
+      "source": "all",
+      "value": 67115208.0
+    },
+    {
+      "bench": "js",
+      "bytes": 11578151,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "all",
+      "value": 0.07437120800000001
+    },
+    {
+      "bench": "js",
+      "bytes": 11578151,
+      "metric": "peak_bytes",
+      "parser": "swc",
+      "source": "all",
+      "value": 90521240.0
+    }
+  ],
+  "load_average": [
+    3.06,
+    6.94,
+    8.21
+  ],
+  "machine": {
+    "arch": "aarch64",
+    "cores": 12,
+    "cpu": "Apple M2 Max",
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.7.3"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "versions": {
+    "ada": "4.1.1",
+    "cssparser": "0.38.0",
+    "html5ever": "0.40.1",
+    "lexbor": "3.0.1",
+    "oxc_parser": "0.157.0",
+    "swc_ecma_parser": "47.0.0"
+  }
+}

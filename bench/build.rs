@@ -106,6 +106,7 @@ fn main() {
         ("quick-xml", "QUICK_XML_VERSION"),
         ("oxc_parser", "OXC_VERSION"),
         ("swc_ecma_parser", "SWC_VERSION"),
+        ("cssparser", "CSSPARSER_VERSION"),
     ] {
         let version = lock
             .split("[[package]]")
@@ -122,6 +123,14 @@ fn main() {
         .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
         .unwrap_or_else(|| "?".into());
     println!("cargo:rustc-env=PARSEC_COMMIT={commit}");
+    let rustc =
+        std::process::Command::new(std::env::var("RUSTC").unwrap_or_else(|_| "rustc".into()))
+            .arg("-V")
+            .output()
+            .ok()
+            .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+            .unwrap_or_else(|| "?".into());
+    println!("cargo:rustc-env=RUSTC_VERSION={rustc}");
     println!("cargo:rerun-if-changed=Cargo.lock");
     println!("cargo:rerun-if-changed=../.git/HEAD");
     // A commit moves the branch, not HEAD, which only names the branch.

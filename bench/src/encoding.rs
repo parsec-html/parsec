@@ -233,6 +233,14 @@ pub fn run(pages: &[Page]) {
             let p = median(|| parsec(encoding, &bytes));
             let l = median(|| lexbor_utf8(lxb, &bytes).len());
             let c = median(|| lexbor_code_points(lxb, &bytes));
+            let source = format!("{} {name}", encoding.name());
+            for (secs, parser) in [
+                (p, "Parsec"),
+                (l, "Lexbor (UTF-8)"),
+                (c, "Lexbor (code points)"),
+            ] {
+                crate::results::record("decode", &source, bytes.len(), parser, "seconds", secs);
+            }
             println!(
                 "  {:<32} {:>5.2} MB  {:>8.0}  {:>14.0}  {:>12.0}  {:>8.1}x{}",
                 name,

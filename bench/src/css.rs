@@ -416,6 +416,11 @@ fn typed_row(name: &str, bytes: usize, parsec: f64, lexbor: f64) {
 }
 
 fn row(name: &str, bytes: usize, t: &[f64; 6]) {
+    for (i, t) in t.iter().enumerate() {
+        let bench = if i < 3 { "css-tokenize" } else { "css-parse" };
+        let parser = ["Parsec", "Lexbor", "cssparser"][i % 3];
+        crate::results::record(bench, name, bytes, parser, "seconds", *t);
+    }
     let mbs = |s: f64| bytes as f64 / 1e6 / s;
     println!(
         "  {:<30} {:>8.0}  {:>8.0} {:>8.0} {:>9.0} {:>5.2}x {:>5.2}x  {:>8.0} {:>8.0} {:>9.0} {:>5.2}x {:>5.2}x",
