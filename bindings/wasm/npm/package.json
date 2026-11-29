@@ -8,7 +8,7 @@
     "url": "git+https://github.com/parsec-html/parsec.git",
     "directory": "bindings/wasm"
   },
-  "homepage": "https://github.com/parsec-html/parsec/wiki/WASM",
+  "homepage": "https://parsec.tools",
   "keywords": ["html", "parser", "html5", "css-selectors", "wasm", "napi"],
   "type": "module",
   "exports": {

@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 description = "What Parsec's parsers share: spans, line and column (UTF-16 too), diagnostics and limits. No dependencies."
 repository.workspace = true
+homepage.workspace = true
 license.workspace = true
 readme = "../../README.md"
 keywords = ["parser", "span", "diagnostics", "line-index", "utf16"]

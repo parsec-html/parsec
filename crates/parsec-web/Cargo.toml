@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 description = "A fast HTML parser that follows the WHATWG spec, with CSS selectors, a mutable DOM, and the Encoding, URL, XPath and CSS standards beside it."
 repository.workspace = true
+homepage.workspace = true
 license.workspace = true
 documentation = "https://docs.rs/parsec-web"
 readme = "../../README.md"

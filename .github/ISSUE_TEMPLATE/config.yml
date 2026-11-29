@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/parsec-html/parsec/discussions
     about: How do I, why does it, is it possible to. Discussions is the place.
   - name: Read the docs
-    url: https://github.com/parsec-html/parsec/wiki
-    about: How to use Parsec, in the wiki.
+    url: https://docs.parsec.tools
+    about: How to use Parsec, at docs.parsec.tools.
   - name: Report a security problem
     url: https://github.com/parsec-html/parsec/security/advisories/new
     about: Privately, please. Don't open a public issue.

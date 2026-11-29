@@ -18,7 +18,7 @@ I'll help you through it.
 ## Where a change goes
 
 Parsec is a set of crates, one per language, over shared plumbing. The
-wiki's [Architecture](https://github.com/parsec-html/parsec/wiki/Architecture#the-crates-and-how-they-fit)
+docs' [Architecture](https://docs.parsec.tools/architecture/#the-crates-and-how-they-fit)
 page has a diagram of them and the rule they follow: each language keeps
 its own tree and its own error handling, and only `parsec-base` is
 shared. A change that makes one crate depend on another needs a reason
@@ -66,7 +66,7 @@ newer commit.
 ## Checking your change
 
 These are what CI runs, so running them first saves a round trip. The
-wiki's [Testing](https://github.com/parsec-html/parsec/wiki/Testing) page
+docs' [Testing](https://docs.parsec.tools/testing/) page
 has how the spec suites, the stress tests and the real web fit together,
 and the gates a release has to pass:
 
@@ -120,8 +120,7 @@ everyone to weigh.
 
 A bug fix comes with the test that would have caught it. A new feature
 comes with tests, and a page in the
-[wiki](https://github.com/parsec-html/parsec/wiki) if you'd use it from
-your own code.
+[docs](https://docs.parsec.tools) if you'd use it from your own code.
 
 ## When a real page breaks Parsec
 
@@ -215,9 +214,11 @@ You only do this once.
 
 ## Where the docs live
 
-In the [wiki](https://github.com/parsec-html/parsec/wiki). There's no
-separate website. Anyone with a GitHub account can suggest a fix there;
-for anything bigger, open an issue first.
+At [docs.parsec.tools](https://docs.parsec.tools), built from Markdown in
+[parsec-html/website](https://github.com/parsec-html/website). Every page
+has a link to edit it, which opens a pull request there; for anything
+bigger, open an issue first. The Rust API reference is on
+[docs.rs](https://docs.rs/parsec-web).
 
 ## Being decent
 

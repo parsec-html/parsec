@@ -252,5 +252,5 @@ mkdir -p node_modules && ln -s ../pkg node_modules/parsec-web
 node --test tests/package.test.mjs tests/xml.test.mjs
 ```
 
-The [WASM page](https://github.com/parsec-html/parsec/wiki/WASM) on the
-wiki has more.
+The [WebAssembly page](https://docs.parsec.tools/wasm/) in the docs has
+more.

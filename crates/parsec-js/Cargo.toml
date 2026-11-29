@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 description = "JavaScript for Parsec: a parser for ECMAScript 2025 scripts and modules to a syntax tree with a span on every node, ESTree JSON out, and the lexer under it."
 repository.workspace = true
+homepage.workspace = true
 license.workspace = true
 readme = "../../README.md"
 keywords = ["javascript", "ecmascript", "lexer", "tokenizer", "parser"]
