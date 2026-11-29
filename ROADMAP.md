@@ -30,9 +30,9 @@ the order can change when users show us something more urgent.
 | M9. JavaScript tokens | December 2026 | released in 0.3.0 |
 | M10. JavaScript syntax tree | early 2027, with 0.3.0 | released in 0.3.0 |
 | M11. JavaScript scope and modules | spring 2027 | released in 0.3.0 |
-| M12. Data from scripts | spring 2027 | released: `parsec_js::data` in 0.3.0, three times as fast in 0.3.1; Netweir reads page state through it on its `main` |
+| M12. Data from scripts | spring 2027 | released: `parsec_js::data` in 0.3.0, three times as fast in 0.3.1; Netweir 0.12.0 reads page state through it |
 | M14. XML | summer 2027 | released in 0.3.0 |
-| M16. Every language, every way in | alongside each parser | released in 0.3.0; #174 closes once its C packages are on the release page |
+| M16. Every language, every way in | alongside each parser | released in 0.3.0 |
 | M13. JavaScript diagnostics and incremental parsing | late 2027 | released in 0.3.0 |
 | M17. Release gates and the real web | November 2026 | released in 0.3.0 |
 | M18. Parsec upstream | November 2026 | done: the parser is written here, and Netweir 0.12.0 ships on Parsec 0.3.1's crates |
