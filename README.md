@@ -183,15 +183,16 @@ platform and feature flag.
 ## How fast
 
 On 13 real pages, 24 MB of Wikipedia, MDN, GitHub, the BBC, the HTML
-spec and others, Parsec parses 370 MB a second. Lexbor's C manages 242
-and html5ever 82, and Parsec is ahead of both on every page. Across
-1,731 production pages fetched on 21 November 2026, 559 MB in eight
-encodings, it's 933 MB a second to Lexbor's 523, with all three
-building the same number of elements on every page. Its selectors are
-3.2 times as fast as Lexbor's over the same pages.
+spec and others, Parsec parses 362 MB a second. Lexbor's C manages 242
+and html5ever 83, and Parsec is ahead of both on every page. Across
+1,746 production pages fetched on 29 November 2026, 563 MB, it's 1,007
+MB a second to Lexbor's 543, with all three building the same number
+of elements on every page. Its selectors are 2.9 times as fast as
+Lexbor's over the same pages.
 
-Those are one machine's numbers, an Apple M2 Max, taken on 15 and 21
-November 2026. Parsec doesn't win everywhere: oxc parses the smallest
+Those are one machine's numbers, an Apple M2 Max, taken on 29 November
+2026 and committed with the command that made them in
+[`bench/results`](bench/results). Parsec doesn't win everywhere: oxc parses the smallest
 inline scripts on those pages faster, and the
 [benchmarks](https://parsec.tools/benchmarks/) say by how much. Every
 figure comes with the command that made it, so you can run them on
