@@ -1346,6 +1346,7 @@ pub fn run(args: &[String]) {
                 ""
             }
         );
+        crate::results::write();
         std::process::exit(1);
     }
 }
