@@ -192,7 +192,7 @@ Lexbor's over the same pages.
 
 Those are one machine's numbers, an Apple M2 Max, taken on 29 November
 2026 and committed with the command that made them in
-[`bench/results`](bench/results). Parsec doesn't win everywhere: oxc parses the smallest
+[`bench/results`](https://github.com/parsec-html/parsec/tree/main/bench/results). Parsec doesn't win everywhere: oxc parses the smallest
 inline scripts on those pages faster, and the
 [benchmarks](https://parsec.tools/benchmarks/) say by how much. Every
 figure comes with the command that made it, so you can run them on
