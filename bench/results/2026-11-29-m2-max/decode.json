@@ -1,0 +1,319 @@
+{
+  "args": [
+    "encoding"
+  ],
+  "commit": "72d32f0",
+  "date": "2026-11-29T05:49:49Z",
+  "figures": [
+    {
+      "bench": "decode",
+      "bytes": 1386368,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "UTF-8 wikipedia-population",
+      "value": 0.000023625
+    },
+    {
+      "bench": "decode",
+      "bytes": 1386368,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "UTF-8 wikipedia-population",
+      "value": 0.003532166
+    },
+    {
+      "bench": "decode",
+      "bytes": 1386368,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "UTF-8 wikipedia-population",
+      "value": 0.000727333
+    },
+    {
+      "bench": "decode",
+      "bytes": 1571327,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "UTF-8 nytimes",
+      "value": 0.000021
+    },
+    {
+      "bench": "decode",
+      "bytes": 1571327,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "UTF-8 nytimes",
+      "value": 0.003999833
+    },
+    {
+      "bench": "decode",
+      "bytes": 1571327,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "UTF-8 nytimes",
+      "value": 0.000811084
+    },
+    {
+      "bench": "decode",
+      "bytes": 1004867,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "UTF-8 dense text, generated",
+      "value": 0.000087667
+    },
+    {
+      "bench": "decode",
+      "bytes": 1004867,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "UTF-8 dense text, generated",
+      "value": 0.002128875
+    },
+    {
+      "bench": "decode",
+      "bytes": 1004867,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "UTF-8 dense text, generated",
+      "value": 0.000952791
+    },
+    {
+      "bench": "decode",
+      "bytes": 1401594,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "Shift_JIS wikipedia-population",
+      "value": 0.000168875
+    },
+    {
+      "bench": "decode",
+      "bytes": 1401594,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "Shift_JIS wikipedia-population",
+      "value": 0.003760875
+    },
+    {
+      "bench": "decode",
+      "bytes": 1401594,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "Shift_JIS wikipedia-population",
+      "value": 0.000900417
+    },
+    {
+      "bench": "decode",
+      "bytes": 1571393,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "Shift_JIS nytimes",
+      "value": 0.000160291
+    },
+    {
+      "bench": "decode",
+      "bytes": 1571393,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "Shift_JIS nytimes",
+      "value": 0.004184208
+    },
+    {
+      "bench": "decode",
+      "bytes": 1571393,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "Shift_JIS nytimes",
+      "value": 0.000985375
+    },
+    {
+      "bench": "decode",
+      "bytes": 1002371,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "Shift_JIS dense text, generated",
+      "value": 0.001425208
+    },
+    {
+      "bench": "decode",
+      "bytes": 1002371,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "Shift_JIS dense text, generated",
+      "value": 0.003341125
+    },
+    {
+      "bench": "decode",
+      "bytes": 1002371,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "Shift_JIS dense text, generated",
+      "value": 0.00149625
+    },
+    {
+      "bench": "decode",
+      "bytes": 1400613,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "windows-1251 wikipedia-population",
+      "value": 0.000143042
+    },
+    {
+      "bench": "decode",
+      "bytes": 1400613,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "windows-1251 wikipedia-population",
+      "value": 0.005782166
+    },
+    {
+      "bench": "decode",
+      "bytes": 1400613,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "windows-1251 wikipedia-population",
+      "value": 0.002889542
+    },
+    {
+      "bench": "decode",
+      "bytes": 1570164,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "windows-1251 nytimes",
+      "value": 0.000154708
+    },
+    {
+      "bench": "decode",
+      "bytes": 1570164,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "windows-1251 nytimes",
+      "value": 0.006493834
+    },
+    {
+      "bench": "decode",
+      "bytes": 1570164,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "windows-1251 nytimes",
+      "value": 0.003217584
+    },
+    {
+      "bench": "decode",
+      "bytes": 1000099,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "windows-1251 dense text, generated",
+      "value": 0.001246709
+    },
+    {
+      "bench": "decode",
+      "bytes": 1000099,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "windows-1251 dense text, generated",
+      "value": 0.004705792
+    },
+    {
+      "bench": "decode",
+      "bytes": 1000099,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "windows-1251 dense text, generated",
+      "value": 0.002026125
+    },
+    {
+      "bench": "decode",
+      "bytes": 1399160,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "GBK wikipedia-population",
+      "value": 0.000156708
+    },
+    {
+      "bench": "decode",
+      "bytes": 1399160,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "GBK wikipedia-population",
+      "value": 0.005540417
+    },
+    {
+      "bench": "decode",
+      "bytes": 1399160,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "GBK wikipedia-population",
+      "value": 0.00278875
+    },
+    {
+      "bench": "decode",
+      "bytes": 1570908,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "GBK nytimes",
+      "value": 0.000156542
+    },
+    {
+      "bench": "decode",
+      "bytes": 1570908,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "GBK nytimes",
+      "value": 0.00633475
+    },
+    {
+      "bench": "decode",
+      "bytes": 1570908,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "GBK nytimes",
+      "value": 0.00314125
+    },
+    {
+      "bench": "decode",
+      "bytes": 1002371,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "GBK dense text, generated",
+      "value": 0.00199375
+    },
+    {
+      "bench": "decode",
+      "bytes": 1002371,
+      "metric": "seconds",
+      "parser": "Lexbor (UTF-8)",
+      "source": "GBK dense text, generated",
+      "value": 0.003164
+    },
+    {
+      "bench": "decode",
+      "bytes": 1002371,
+      "metric": "seconds",
+      "parser": "Lexbor (code points)",
+      "source": "GBK dense text, generated",
+      "value": 0.001427791
+    }
+  ],
+  "load_average": [
+    3.15,
+    7.09,
+    8.27
+  ],
+  "machine": {
+    "arch": "aarch64",
+    "cores": 12,
+    "cpu": "Apple M2 Max",
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.7.3"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "versions": {
+    "ada": "4.1.1",
+    "cssparser": "0.38.0",
+    "html5ever": "0.40.1",
+    "lexbor": "3.0.1",
+    "oxc_parser": "0.157.0",
+    "swc_ecma_parser": "47.0.0"
+  }
+}

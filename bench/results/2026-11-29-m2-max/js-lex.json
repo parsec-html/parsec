@@ -1,0 +1,391 @@
+{
+  "args": [
+    "js-lex"
+  ],
+  "commit": "72d32f0",
+  "date": "2026-11-29T05:50:05Z",
+  "figures": [
+    {
+      "bench": "js-lex",
+      "bytes": 536016,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "react-dom-19.2.0.js",
+      "value": 0.001045084
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 536016,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "react-dom-19.2.0.js",
+      "value": 0.001088333
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 536016,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "react-dom-19.2.0.js",
+      "value": 0.00187075
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 626216,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "three-0.181.0.mjs",
+      "value": 0.001078167
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 626216,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "three-0.181.0.mjs",
+      "value": 0.001084917
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 626216,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "three-0.181.0.mjs",
+      "value": 0.0018415
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 9112572,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "typescript-5.9.3.js",
+      "value": 0.015556959
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 9112572,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "typescript-5.9.3.js",
+      "value": 0.016712417
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 9112572,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "typescript-5.9.3.js",
+      "value": 0.028397917
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 8067,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-html <script>",
+      "value": 6.541e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 8067,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "wikipedia-html <script>",
+      "value": 5.166e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 8067,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "wikipedia-html <script>",
+      "value": 0.000019042
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 7560,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-population <script>",
+      "value": 6.25e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 7560,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "wikipedia-population <script>",
+      "value": 5e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 7560,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "wikipedia-population <script>",
+      "value": 0.000018334
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 341,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "mdn-html <script>",
+      "value": 5e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 341,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "mdn-html <script>",
+      "value": 3.75e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 341,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "mdn-html <script>",
+      "value": 1.042e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 3524,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bbc-news <script>",
+      "value": 4.875e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 3524,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "bbc-news <script>",
+      "value": 3.292e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 3524,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "bbc-news <script>",
+      "value": 0.000010625
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 6925,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "stackoverflow <script>",
+      "value": 6.459e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 6925,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "stackoverflow <script>",
+      "value": 5.625e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 6925,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "stackoverflow <script>",
+      "value": 0.000016625
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 1270,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "python-stdtypes <script>",
+      "value": 1.708e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 1270,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "python-stdtypes <script>",
+      "value": 1.292e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 1270,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "python-stdtypes <script>",
+      "value": 3.459e-6
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 982746,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nytimes <script>",
+      "value": 0.001269708
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 982746,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "nytimes <script>",
+      "value": 0.001325458
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 982746,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "nytimes <script>",
+      "value": 0.002858083
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 40176,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "reddit-programming <script>",
+      "value": 0.00009625
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 40176,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "reddit-programming <script>",
+      "value": 0.000085834
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 40176,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "reddit-programming <script>",
+      "value": 0.000190959
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 252414,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "ebay <script>",
+      "value": 0.000249709
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 252414,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "ebay <script>",
+      "value": 0.000210833
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 252414,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "ebay <script>",
+      "value": 0.000650209
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "whatwg-parsing <script>",
+      "value": 2.08e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "whatwg-parsing <script>",
+      "value": 1.67e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "whatwg-parsing <script>",
+      "value": 5.42e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "whatwg-full <script>",
+      "value": 2.08e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "whatwg-full <script>",
+      "value": 1.67e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 162,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "whatwg-full <script>",
+      "value": 5.42e-7
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 11578151,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "all",
+      "value": 0.019322626000000006
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 11578151,
+      "metric": "seconds",
+      "parser": "oxc",
+      "source": "all",
+      "value": 0.020528876
+    },
+    {
+      "bench": "js-lex",
+      "bytes": 11578151,
+      "metric": "seconds",
+      "parser": "swc",
+      "source": "all",
+      "value": 0.03587962899999999
+    }
+  ],
+  "load_average": [
+    2.98,
+    6.85,
+    8.17
+  ],
+  "machine": {
+    "arch": "aarch64",
+    "cores": 12,
+    "cpu": "Apple M2 Max",
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.7.3"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "versions": {
+    "ada": "4.1.1",
+    "cssparser": "0.38.0",
+    "html5ever": "0.40.1",
+    "lexbor": "3.0.1",
+    "oxc_parser": "0.157.0",
+    "swc_ecma_parser": "47.0.0"
+  }
+}

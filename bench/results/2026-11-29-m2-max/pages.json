@@ -1,0 +1,2293 @@
+{
+  "args": [],
+  "commit": "72d32f0",
+  "date": "2026-11-29T06:38:32Z",
+  "figures": [
+    {
+      "bench": "html",
+      "bytes": 808681,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-html",
+      "value": 0.001674667
+    },
+    {
+      "bench": "html",
+      "bytes": 808681,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "wikipedia-html",
+      "value": 5577978.0
+    },
+    {
+      "bench": "html",
+      "bytes": 808681,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "wikipedia-html",
+      "value": 0.002738667
+    },
+    {
+      "bench": "html",
+      "bytes": 808681,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "wikipedia-html",
+      "value": 8748488.0
+    },
+    {
+      "bench": "html",
+      "bytes": 808681,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "wikipedia-html",
+      "value": 0.008435459
+    },
+    {
+      "bench": "html",
+      "bytes": 808681,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "wikipedia-html",
+      "value": 5075001.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1386368,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-population",
+      "value": 0.002194125
+    },
+    {
+      "bench": "html",
+      "bytes": 1386368,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "wikipedia-population",
+      "value": 9773444.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1386368,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "wikipedia-population",
+      "value": 0.0040355
+    },
+    {
+      "bench": "html",
+      "bytes": 1386368,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "wikipedia-population",
+      "value": 12769744.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1386368,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "wikipedia-population",
+      "value": 0.012757792
+    },
+    {
+      "bench": "html",
+      "bytes": 1386368,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "wikipedia-population",
+      "value": 7459719.0
+    },
+    {
+      "bench": "html",
+      "bytes": 186760,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "mdn-html",
+      "value": 0.000340333
+    },
+    {
+      "bench": "html",
+      "bytes": 186760,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "mdn-html",
+      "value": 1335035.0
+    },
+    {
+      "bench": "html",
+      "bytes": 186760,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "mdn-html",
+      "value": 0.000489208
+    },
+    {
+      "bench": "html",
+      "bytes": 186760,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "mdn-html",
+      "value": 2005904.0
+    },
+    {
+      "bench": "html",
+      "bytes": 186760,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "mdn-html",
+      "value": 0.0018955
+    },
+    {
+      "bench": "html",
+      "bytes": 186760,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "mdn-html",
+      "value": 968057.0
+    },
+    {
+      "bench": "html",
+      "bytes": 327946,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "github-rust",
+      "value": 0.000513292
+    },
+    {
+      "bench": "html",
+      "bytes": 327946,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "github-rust",
+      "value": 2247979.0
+    },
+    {
+      "bench": "html",
+      "bytes": 327946,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "github-rust",
+      "value": 0.000931792
+    },
+    {
+      "bench": "html",
+      "bytes": 327946,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "github-rust",
+      "value": 3304424.0
+    },
+    {
+      "bench": "html",
+      "bytes": 327946,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "github-rust",
+      "value": 0.003205333
+    },
+    {
+      "bench": "html",
+      "bytes": 327946,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "github-rust",
+      "value": 1583598.0
+    },
+    {
+      "bench": "html",
+      "bytes": 397732,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bbc-news",
+      "value": 0.000283333
+    },
+    {
+      "bench": "html",
+      "bytes": 397732,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "bbc-news",
+      "value": 2707740.0
+    },
+    {
+      "bench": "html",
+      "bytes": 397732,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bbc-news",
+      "value": 0.000589959
+    },
+    {
+      "bench": "html",
+      "bytes": 397732,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "bbc-news",
+      "value": 2619450.0
+    },
+    {
+      "bench": "html",
+      "bytes": 397732,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "bbc-news",
+      "value": 0.002017083
+    },
+    {
+      "bench": "html",
+      "bytes": 397732,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "bbc-news",
+      "value": 1312121.0
+    },
+    {
+      "bench": "html",
+      "bytes": 35032,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "hacker-news",
+      "value": 0.000116042
+    },
+    {
+      "bench": "html",
+      "bytes": 35032,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "hacker-news",
+      "value": 267822.0
+    },
+    {
+      "bench": "html",
+      "bytes": 35032,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "hacker-news",
+      "value": 0.000178666
+    },
+    {
+      "bench": "html",
+      "bytes": 35032,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "hacker-news",
+      "value": 1459864.0
+    },
+    {
+      "bench": "html",
+      "bytes": 35032,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "hacker-news",
+      "value": 0.00060625
+    },
+    {
+      "bench": "html",
+      "bytes": 35032,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "hacker-news",
+      "value": 357241.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1157647,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "stackoverflow",
+      "value": 0.001787958
+    },
+    {
+      "bench": "html",
+      "bytes": 1157647,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "stackoverflow",
+      "value": 8081989.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1157647,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "stackoverflow",
+      "value": 0.0033245
+    },
+    {
+      "bench": "html",
+      "bytes": 1157647,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "stackoverflow",
+      "value": 9455955.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1157647,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "stackoverflow",
+      "value": 0.011736917
+    },
+    {
+      "bench": "html",
+      "bytes": 1157647,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "stackoverflow",
+      "value": 6386870.0
+    },
+    {
+      "bench": "html",
+      "bytes": 771979,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "python-stdtypes",
+      "value": 0.002685916
+    },
+    {
+      "bench": "html",
+      "bytes": 771979,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "python-stdtypes",
+      "value": 5801100.0
+    },
+    {
+      "bench": "html",
+      "bytes": 771979,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "python-stdtypes",
+      "value": 0.004174542
+    },
+    {
+      "bench": "html",
+      "bytes": 771979,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "python-stdtypes",
+      "value": 12394616.0
+    },
+    {
+      "bench": "html",
+      "bytes": 771979,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "python-stdtypes",
+      "value": 0.013186916
+    },
+    {
+      "bench": "html",
+      "bytes": 771979,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "python-stdtypes",
+      "value": 9457078.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1571327,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nytimes",
+      "value": 0.000998917
+    },
+    {
+      "bench": "html",
+      "bytes": 1571327,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "nytimes",
+      "value": 10799203.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1571327,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "nytimes",
+      "value": 0.002369292
+    },
+    {
+      "bench": "html",
+      "bytes": 1571327,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "nytimes",
+      "value": 7333517.0
+    },
+    {
+      "bench": "html",
+      "bytes": 1571327,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "nytimes",
+      "value": 0.006635417
+    },
+    {
+      "bench": "html",
+      "bytes": 1571327,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "nytimes",
+      "value": 4325885.0
+    },
+    {
+      "bench": "html",
+      "bytes": 578633,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "reddit-programming",
+      "value": 0.000396667
+    },
+    {
+      "bench": "html",
+      "bytes": 578633,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "reddit-programming",
+      "value": 4000743.0
+    },
+    {
+      "bench": "html",
+      "bytes": 578633,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "reddit-programming",
+      "value": 0.000835166
+    },
+    {
+      "bench": "html",
+      "bytes": 578633,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "reddit-programming",
+      "value": 2967381.0
+    },
+    {
+      "bench": "html",
+      "bytes": 578633,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "reddit-programming",
+      "value": 0.002824167
+    },
+    {
+      "bench": "html",
+      "bytes": 578633,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "reddit-programming",
+      "value": 1693008.0
+    },
+    {
+      "bench": "html",
+      "bytes": 532445,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "ebay",
+      "value": 0.000561
+    },
+    {
+      "bench": "html",
+      "bytes": 532445,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "ebay",
+      "value": 3786375.0
+    },
+    {
+      "bench": "html",
+      "bytes": 532445,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "ebay",
+      "value": 0.000995791
+    },
+    {
+      "bench": "html",
+      "bytes": 532445,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "ebay",
+      "value": 3618918.0
+    },
+    {
+      "bench": "html",
+      "bytes": 532445,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "ebay",
+      "value": 0.002974166
+    },
+    {
+      "bench": "html",
+      "bytes": 532445,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "ebay",
+      "value": 1933942.0
+    },
+    {
+      "bench": "html",
+      "bytes": 826255,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "whatwg-parsing",
+      "value": 0.002485417
+    },
+    {
+      "bench": "html",
+      "bytes": 826255,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "whatwg-parsing",
+      "value": 5819072.0
+    },
+    {
+      "bench": "html",
+      "bytes": 826255,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "whatwg-parsing",
+      "value": 0.003464583
+    },
+    {
+      "bench": "html",
+      "bytes": 826255,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "whatwg-parsing",
+      "value": 9505368.0
+    },
+    {
+      "bench": "html",
+      "bytes": 826255,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "whatwg-parsing",
+      "value": 0.008974625
+    },
+    {
+      "bench": "html",
+      "bytes": 826255,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "whatwg-parsing",
+      "value": 7171362.0
+    },
+    {
+      "bench": "html",
+      "bytes": 15777933,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "whatwg-full",
+      "value": 0.053284833
+    },
+    {
+      "bench": "html",
+      "bytes": 15777933,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "whatwg-full",
+      "value": 115257724.0
+    },
+    {
+      "bench": "html",
+      "bytes": 15777933,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "whatwg-full",
+      "value": 0.076362375
+    },
+    {
+      "bench": "html",
+      "bytes": 15777933,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "whatwg-full",
+      "value": 195477430.0
+    },
+    {
+      "bench": "html",
+      "bytes": 15777933,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "whatwg-full",
+      "value": 0.218591
+    },
+    {
+      "bench": "html",
+      "bytes": 15777933,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "whatwg-full",
+      "value": 162392884.0
+    },
+    {
+      "bench": "html",
+      "bytes": 24358738,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "all real pages",
+      "value": 0.0673225
+    },
+    {
+      "bench": "html",
+      "bytes": 24358738,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "all real pages",
+      "value": 0.10049004099999999
+    },
+    {
+      "bench": "html",
+      "bytes": 24358738,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "all real pages",
+      "value": 0.293840625
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 1000573,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "shop 1 MB",
+      "value": 0.002219875
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 1000573,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "shop 1 MB",
+      "value": 7255686.0
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 1000573,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "shop 1 MB",
+      "value": 0.003798458
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 1000573,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "shop 1 MB",
+      "value": 12098824.0
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 1000573,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "shop 1 MB",
+      "value": 0.012858292
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 1000573,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "shop 1 MB",
+      "value": 8414513.0
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 10000934,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "shop 10 MB",
+      "value": 0.022320375
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 10000934,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "shop 10 MB",
+      "value": 71463259.0
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 10000934,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "shop 10 MB",
+      "value": 0.038261959
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 10000934,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "shop 10 MB",
+      "value": 113361944.0
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 10000934,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "shop 10 MB",
+      "value": 0.130107667
+    },
+    {
+      "bench": "html-generated",
+      "bytes": 10000934,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "shop 10 MB",
+      "value": 83444513.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 400000,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "unclosed divs",
+      "value": 0.003391542
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 400000,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "unclosed divs",
+      "value": 5924352.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 400000,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "unclosed divs",
+      "value": 5.36419325
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 400000,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "unclosed divs",
+      "value": 16454440.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 400000,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "unclosed divs",
+      "value": 8.742365125
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 400000,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "unclosed divs",
+      "value": 14889216.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "unclosed tables",
+      "value": 0.002038542
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "unclosed tables",
+      "value": 3273424.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "unclosed tables",
+      "value": 0.003042958
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "unclosed tables",
+      "value": 16115928.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "unclosed tables",
+      "value": 0.008535541
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "unclosed tables",
+      "value": 7817792.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 480000,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nested inline",
+      "value": 0.003944875
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 480000,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "nested inline",
+      "value": 6780832.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 480000,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "nested inline",
+      "value": 0.004634042
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 480000,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "nested inline",
+      "value": 16454440.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 480000,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "nested inline",
+      "value": 0.01427
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 480000,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "nested inline",
+      "value": 14969216.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 16090,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "formatting then paragraphs",
+      "value": 0.000240208
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 16090,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "formatting then paragraphs",
+      "value": 371517.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 16090,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "formatting then paragraphs",
+      "value": 0.000542125
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 16090,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "formatting then paragraphs",
+      "value": 2137304.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 16090,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "formatting then paragraphs",
+      "value": 0.003433917
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 16090,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "formatting then paragraphs",
+      "value": 1100136.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 285000,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "distinct formatting per p",
+      "value": 0.010377875
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 285000,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "distinct formatting per p",
+      "value": 14033537.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 285000,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "distinct formatting per p",
+      "value": 0.010449042
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 285000,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "distinct formatting per p",
+      "value": 43560472.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 285000,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "distinct formatting per p",
+      "value": 0.025519
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 285000,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "distinct formatting per p",
+      "value": 38180192.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "misnested a",
+      "value": 0.004834958
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "misnested a",
+      "value": 7062648.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "misnested a",
+      "value": 0.007213
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "misnested a",
+      "value": 37726168.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "misnested a",
+      "value": 0.013908916
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 280000,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "misnested a",
+      "value": 19470480.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 160000,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "adoption",
+      "value": 0.001999208
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 160000,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "adoption",
+      "value": 4556224.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 160000,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "adoption",
+      "value": 0.636773875
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 160000,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "adoption",
+      "value": 8743128.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 160000,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "adoption",
+      "value": 1.065218333
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 160000,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "adoption",
+      "value": 7404952.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 300007,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "table foster",
+      "value": 0.003659209
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 300007,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "table foster",
+      "value": 6446019.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 300007,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "table foster",
+      "value": 0.004651625
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 300007,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "table foster",
+      "value": 17094872.0
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 300007,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "table foster",
+      "value": 0.010779583
+    },
+    {
+      "bench": "html-hostile",
+      "bytes": 300007,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "table foster",
+      "value": 16025568.0
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "*",
+      "value": 0.00528275
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "*",
+      "value": 0.012290916
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "a",
+      "value": 0.006322292
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "a",
+      "value": 0.011160083
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "div a",
+      "value": 0.009413291
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "div a",
+      "value": 0.011805916
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "ul > li",
+      "value": 0.006269458
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "ul > li",
+      "value": 0.011275042
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "li + li",
+      "value": 0.006402833
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "li + li",
+      "value": 0.011246375
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "li ~ li",
+      "value": 0.006288958
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "li ~ li",
+      "value": 0.011196375
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "[href]",
+      "value": 0.0081545
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "[href]",
+      "value": 0.010184875
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "a[href^='/']",
+      "value": 0.007959542
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "a[href^='/']",
+      "value": 0.011311209
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "a[href$='.html']",
+      "value": 0.00776525
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "a[href$='.html']",
+      "value": 0.01131575
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "a[href*='?']",
+      "value": 0.009238666
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "a[href*='?']",
+      "value": 0.017272792
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "[class]",
+      "value": 0.008862083
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "[class]",
+      "value": 0.009748208
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "img[alt]",
+      "value": 0.006000083
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "img[alt]",
+      "value": 0.011226708
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "div:first-child",
+      "value": 0.006187167
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "div:first-child",
+      "value": 0.011132708
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "li:last-child",
+      "value": 0.00623775
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "li:last-child",
+      "value": 0.011199208
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "p:nth-child(2n+1)",
+      "value": 0.009183166
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "p:nth-child(2n+1)",
+      "value": 0.335681
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "tr:nth-of-type(odd)",
+      "value": 0.006391792
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "tr:nth-of-type(odd)",
+      "value": 0.024404916
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "span:only-child",
+      "value": 0.006405208
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "span:only-child",
+      "value": 0.011315666
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": ":root > body",
+      "value": 0.006197
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": ":root > body",
+      "value": 0.01110975
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "div:not([class])",
+      "value": 0.006299958
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "div:not([class])",
+      "value": 0.011016291
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": ":is(h1, h2, h3)",
+      "value": 0.013678833
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": ":is(h1, h2, h3)",
+      "value": 0.016209042
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "article:has(img)",
+      "value": 0.005961792
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "article:has(img)",
+      "value": 0.01119375
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "meta[name][content]",
+      "value": 0.00602375
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "meta[name][content]",
+      "value": 0.011023958
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "script:empty",
+      "value": 0.006020417
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "script:empty",
+      "value": 0.011076791
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "td:nth-last-child(2)",
+      "value": 0.006262542
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "td:nth-last-child(2)",
+      "value": 0.011372041
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nav ul li a",
+      "value": 0.011739416
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "nav ul li a",
+      "value": 0.013156667
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "div > div > div",
+      "value": 0.006399375
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "div > div > div",
+      "value": 0.011184208
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "[data-testid]",
+      "value": 0.007548375
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "[data-testid]",
+      "value": 0.012379834
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "input[name]",
+      "value": 0.006027208
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "input[name]",
+      "value": 0.01128925
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "a:first-of-type",
+      "value": 0.00786675
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "a:first-of-type",
+      "value": 0.011894916
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "section h2 + p",
+      "value": 0.006309292
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "section h2 + p",
+      "value": 0.0111815
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "li:nth-child(-n+3)",
+      "value": 0.006420708
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "li:nth-child(-n+3)",
+      "value": 0.011523958
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "body *:last-child",
+      "value": 0.017625875
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "body *:last-child",
+      "value": 0.015437042
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "all selectors",
+      "value": 0.24274608000000003
+    },
+    {
+      "bench": "selectors",
+      "bytes": 0,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "all selectors",
+      "value": 0.7148167449999999
+    },
+    {
+      "bench": "urls",
+      "bytes": 83113,
+      "metric": "ns_per_url",
+      "parser": "Parsec",
+      "source": "hrefs and srcs on the 13 real pages",
+      "value": 102.0397892026518
+    },
+    {
+      "bench": "urls",
+      "bytes": 83113,
+      "metric": "ns_per_url",
+      "parser": "Lexbor",
+      "source": "hrefs and srcs on the 13 real pages",
+      "value": 238.46250285755536
+    },
+    {
+      "bench": "urls",
+      "bytes": 83113,
+      "metric": "ns_per_url",
+      "parser": "Ada",
+      "source": "hrefs and srcs on the 13 real pages",
+      "value": 102.06586213949682
+    },
+    {
+      "bench": "urls",
+      "bytes": 83113,
+      "metric": "disagrees_with_parsec",
+      "parser": "Lexbor",
+      "source": "hrefs and srcs on the 13 real pages",
+      "value": 0.0
+    },
+    {
+      "bench": "urls",
+      "bytes": 83113,
+      "metric": "disagrees_with_parsec",
+      "parser": "Ada",
+      "source": "hrefs and srcs on the 13 real pages",
+      "value": 0.0
+    },
+    {
+      "bench": "urls",
+      "bytes": 904,
+      "metric": "ns_per_url",
+      "parser": "Parsec",
+      "source": "WPT urltestdata.json inputs",
+      "value": 121.95796460176992
+    },
+    {
+      "bench": "urls",
+      "bytes": 904,
+      "metric": "ns_per_url",
+      "parser": "Lexbor",
+      "source": "WPT urltestdata.json inputs",
+      "value": 185.01106194690266
+    },
+    {
+      "bench": "urls",
+      "bytes": 904,
+      "metric": "ns_per_url",
+      "parser": "Ada",
+      "source": "WPT urltestdata.json inputs",
+      "value": 145.83407079646017
+    },
+    {
+      "bench": "urls",
+      "bytes": 904,
+      "metric": "disagrees_with_parsec",
+      "parser": "Lexbor",
+      "source": "WPT urltestdata.json inputs",
+      "value": 16.0
+    },
+    {
+      "bench": "urls",
+      "bytes": 904,
+      "metric": "disagrees_with_parsec",
+      "parser": "Ada",
+      "source": "WPT urltestdata.json inputs",
+      "value": 0.0
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 20696,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-html <style>",
+      "value": 0.000056083
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 20696,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "wikipedia-html <style>",
+      "value": 0.000096125
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 20696,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "wikipedia-html <style>",
+      "value": 0.000059084
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 20696,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-html <style>",
+      "value": 0.000104375
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 20696,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "wikipedia-html <style>",
+      "value": 0.000178917
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 20696,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "wikipedia-html <style>",
+      "value": 0.000118084
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 31567,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-population <style>",
+      "value": 0.000079875
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 31567,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "wikipedia-population <style>",
+      "value": 0.000144375
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 31567,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "wikipedia-population <style>",
+      "value": 0.000089875
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 31567,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "wikipedia-population <style>",
+      "value": 0.000139542
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 31567,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "wikipedia-population <style>",
+      "value": 0.000283542
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 31567,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "wikipedia-population <style>",
+      "value": 0.000145583
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 70915,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bbc-news <style>",
+      "value": 0.000198666
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 70915,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bbc-news <style>",
+      "value": 0.000368625
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 70915,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bbc-news <style>",
+      "value": 0.000212084
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 70915,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bbc-news <style>",
+      "value": 0.000340667
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 70915,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bbc-news <style>",
+      "value": 0.000654125
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 70915,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bbc-news <style>",
+      "value": 0.000406459
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 42824,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nytimes <style>",
+      "value": 0.000126708
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 42824,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "nytimes <style>",
+      "value": 0.000210542
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 42824,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "nytimes <style>",
+      "value": 0.000128375
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 42824,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "nytimes <style>",
+      "value": 0.000203084
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 42824,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "nytimes <style>",
+      "value": 0.000398417
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 42824,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "nytimes <style>",
+      "value": 0.000247125
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 283878,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "reddit-programming <style>",
+      "value": 0.001098833
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 283878,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "reddit-programming <style>",
+      "value": 0.00130325
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 283878,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "reddit-programming <style>",
+      "value": 0.001182792
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 283878,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "reddit-programming <style>",
+      "value": 0.001627125
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 283878,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "reddit-programming <style>",
+      "value": 0.002632958
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 283878,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "reddit-programming <style>",
+      "value": 0.001773125
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 281046,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bootstrap.css",
+      "value": 0.000783416
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 281046,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bootstrap.css",
+      "value": 0.001432666
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 281046,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bootstrap.css",
+      "value": 0.00083675
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 281046,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bootstrap.css",
+      "value": 0.001243292
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 281046,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bootstrap.css",
+      "value": 0.002404666
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 281046,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bootstrap.css",
+      "value": 0.001379042
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 232803,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bootstrap-min.css",
+      "value": 0.000615292
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 232803,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bootstrap-min.css",
+      "value": 0.000969916
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 232803,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bootstrap-min.css",
+      "value": 0.000648625
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 232803,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bootstrap-min.css",
+      "value": 0.001071375
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 232803,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bootstrap-min.css",
+      "value": 0.001937834
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 232803,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bootstrap-min.css",
+      "value": 0.001162959
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 763189,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bulma.css",
+      "value": 0.001818959
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 763189,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bulma.css",
+      "value": 0.003248958
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 763189,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bulma.css",
+      "value": 0.002000458
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 763189,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "bulma.css",
+      "value": 0.002818958
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 763189,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "bulma.css",
+      "value": 0.005467041
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 763189,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "bulma.css",
+      "value": 0.003229291
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 132658,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "fontawesome.css",
+      "value": 0.000426083
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 132658,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "fontawesome.css",
+      "value": 0.000724333
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 132658,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "fontawesome.css",
+      "value": 0.000533834
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 132658,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "fontawesome.css",
+      "value": 0.000705209
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 132658,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "fontawesome.css",
+      "value": 0.001864375
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 132658,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "fontawesome.css",
+      "value": 0.000808208
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 6138,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "normalize.css",
+      "value": 8.542e-6
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 6138,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "normalize.css",
+      "value": 0.000021541
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 6138,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "normalize.css",
+      "value": 0.000011916
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 6138,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "normalize.css",
+      "value": 0.000014167
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 6138,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "normalize.css",
+      "value": 0.000031167
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 6138,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "normalize.css",
+      "value": 0.00001675
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 1865714,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "all stylesheets",
+      "value": 0.005212457
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 1865714,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "all stylesheets",
+      "value": 0.008520331
+    },
+    {
+      "bench": "css-tokenize",
+      "bytes": 1865714,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "all stylesheets",
+      "value": 0.0057037929999999995
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 1865714,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "all stylesheets",
+      "value": 0.008267794
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 1865714,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "all stylesheets",
+      "value": 0.015853041999999998
+    },
+    {
+      "bench": "css-parse",
+      "bytes": 1865714,
+      "metric": "seconds",
+      "parser": "cssparser",
+      "source": "all stylesheets",
+      "value": 0.009286626
+    }
+  ],
+  "load_average": [
+    2.56,
+    4.42,
+    4.56
+  ],
+  "machine": {
+    "arch": "aarch64",
+    "cores": 12,
+    "cpu": "Apple M2 Max",
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.7.3"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "versions": {
+    "ada": "4.1.1",
+    "cssparser": "0.38.0",
+    "html5ever": "0.40.1",
+    "lexbor": "3.0.1",
+    "oxc_parser": "0.157.0",
+    "swc_ecma_parser": "47.0.0"
+  }
+}

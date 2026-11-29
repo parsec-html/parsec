@@ -96,6 +96,8 @@ pub fn run(pages: &[Page]) {
         });
         parsec_total += p;
         lexbor_total += l;
+        crate::results::record("selectors", css, 0, "Parsec", "seconds", p);
+        crate::results::record("selectors", css, 0, "Lexbor", "seconds", l);
         // A different count means the two disagree about what matches,
         // which makes the times incomparable: it's shown, not hidden.
         let matches = if p_found == l_found {
@@ -112,6 +114,22 @@ pub fn run(pages: &[Page]) {
             matches
         );
     }
+    crate::results::record(
+        "selectors",
+        "all selectors",
+        0,
+        "Parsec",
+        "seconds",
+        parsec_total,
+    );
+    crate::results::record(
+        "selectors",
+        "all selectors",
+        0,
+        "Lexbor",
+        "seconds",
+        lexbor_total,
+    );
     println!(
         "  {:<26} {:>10.2} {:>10.2} {:>9.2}x",
         "all selectors",

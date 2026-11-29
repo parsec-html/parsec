@@ -41,6 +41,11 @@
 //!
 //! `realworld` runs Netweir's real-world corpus the same way, page by
 //! page (not part of a full run). See src/realworld.rs.
+//!
+//! `--json PATH`, with any of these, also writes every figure the run
+//! prints to PATH, with the machine, the load average, the commit and
+//! each parser's version. bench/results/ keeps the runs parsec.tools
+//! quotes; see src/results.rs for the format.
 
 mod boss;
 mod css;
@@ -50,6 +55,7 @@ mod lexbor;
 mod libxml2;
 mod pages;
 mod realworld;
+mod results;
 mod selectors;
 mod urls;
 mod xml;
@@ -243,7 +249,15 @@ fn measure_apart(which: usize, page: &str) -> Outcome {
 
 fn main() {
     lexbor::count_allocations();
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    let json = args.iter().position(|a| a == "--json").map(|i| {
+        args.remove(i);
+        args.remove(i)
+    });
+    let _output = results::Output {
+        path: json,
+        args: args.clone(),
+    };
     if let [flag, which, page] = args.as_slice()
         && flag == "--one"
     {
@@ -344,6 +358,24 @@ fn main() {
             })
             .collect();
         let bytes = page.html.len();
+        for (r, parser) in results.iter().zip(PARSERS) {
+            if let Outcome::Done(r) = r {
+                let bench = match group {
+                    "real" => "html",
+                    "hostile" => "html-hostile",
+                    _ => "html-generated",
+                };
+                results::record(bench, &page.name, bytes, parser, "seconds", r.secs);
+                results::record(
+                    bench,
+                    &page.name,
+                    bytes,
+                    parser,
+                    "peak_bytes",
+                    r.peak as f64,
+                );
+            }
+        }
         if group == "real" {
             total_bytes += bytes;
             for (sum, r) in total_secs.iter_mut().zip(&results) {
@@ -413,6 +445,9 @@ fn header() {
 
 /// The real pages as one corpus: all their bytes over all their medians.
 fn total_row(bytes: usize, secs: &[f64; 3]) {
+    for (s, parser) in secs.iter().zip(PARSERS) {
+        results::record("html", "all real pages", bytes, parser, "seconds", *s);
+    }
     println!(
         "  {:<26} {:>6.2} MB  {:>8.0} {:>9}  {:>8.0} {:>9}  {:>8.0} {:>9}  {:>8.2}x",
         "all real pages",

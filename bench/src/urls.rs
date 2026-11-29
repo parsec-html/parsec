@@ -383,6 +383,16 @@ pub fn run(pages: &[Page]) {
             .map(|p| time(&mut **p, &corpus))
             .collect();
         let n = corpus.cases.len() as f64;
+        for ((secs, _), parser) in results.iter().zip(["Parsec", "Lexbor", "Ada"]) {
+            crate::results::record(
+                "urls",
+                &corpus.name,
+                corpus.cases.len(),
+                parser,
+                "ns_per_url",
+                secs / n * 1e9,
+            );
+        }
         let cell = |(secs, parsed): (f64, usize)| format!("{:>7.0} ({parsed:>6})", secs / n * 1e9);
         println!(
             "  {:<32} {:>8} {:>16} {:>16} {:>16} {:>9.2}x {:>9.2}x",
@@ -400,6 +410,14 @@ pub fn run(pages: &[Page]) {
         for (name, i) in [("Lexbor", 1), ("Ada", 2)] {
             let theirs = parsers[i].hrefs(&corpus.cases);
             let differ = ours.iter().zip(&theirs).filter(|(a, b)| a != b).count();
+            crate::results::record(
+                "urls",
+                &corpus.name,
+                corpus.cases.len(),
+                name,
+                "disagrees_with_parsec",
+                differ as f64,
+            );
             println!("    {name} disagrees with Parsec on {differ}");
         }
     }

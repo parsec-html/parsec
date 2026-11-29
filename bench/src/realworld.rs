@@ -264,6 +264,26 @@ pub fn run(args: &[String]) {
                 .max()
                 .unwrap_or(0)
         };
+        let src = format!("{n} pages");
+        for (metric, value) in [
+            ("seconds", total),
+            ("p50_seconds", quantile(&sorted, 0.5)),
+            ("p90_seconds", quantile(&sorted, 0.9)),
+            ("p99_seconds", quantile(&sorted, 0.99)),
+            ("slowest_seconds", quantile(&sorted, 1.0)),
+            ("peak_bytes", rss),
+            ("crashes", count(&|p| matches!(p, Outcome::Crashed)) as f64),
+            (
+                "timeouts",
+                count(&|p| matches!(p, Outcome::TimedOut)) as f64,
+            ),
+            (
+                "refused",
+                count(&|p| matches!(p, Outcome::Refused { .. })) as f64,
+            ),
+        ] {
+            crate::results::record("realworld", &src, total_bytes, TOOLS[tool], metric, value);
+        }
         println!(
             "| {} | {:.2} s | {} | {} | {} | {} | {} | {:.0} MB | {} | {} | {} |",
             TOOLS[tool],
@@ -377,6 +397,14 @@ pub fn run(args: &[String]) {
                 .iter()
                 .map(|&i| per_page[p][i] - per_page[l][i])
                 .sum();
+            crate::results::record(
+                "realworld",
+                "pages Lexbor parses faster",
+                0,
+                "Lexbor",
+                "pages",
+                slower.len() as f64,
+            );
             println!("### Where Lexbor is faster\n");
             println!(
                 "Lexbor parses {} of {n} pages faster than Parsec; Parsec spends {} more than Lexbor on them in all. Those that lose the most time:\n",
@@ -415,6 +443,14 @@ pub fn run(args: &[String]) {
                     _ => None,
                 })
                 .collect();
+            crate::results::record(
+                "realworld",
+                "pages whose element count differs from Parsec's",
+                0,
+                TOOLS[tool],
+                "pages",
+                differ.len() as f64,
+            );
             println!("{}: {} pages.\n", TOOLS[tool], differ.len());
             if !differ.is_empty() {
                 println!(

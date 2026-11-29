@@ -179,6 +179,10 @@ fn sources(pages: &[Page]) -> (Vec<Source>, usize) {
 }
 
 fn row(name: &str, bytes: usize, results: &[(f64, usize); 3]) {
+    for (&(secs, peak), parser) in results.iter().zip(PARSERS) {
+        crate::results::record("js", name, bytes, parser, "seconds", secs);
+        crate::results::record("js", name, bytes, parser, "peak_bytes", peak as f64);
+    }
     let mbs = |secs: f64| bytes as f64 / 1e6 / secs;
     let cells: Vec<String> = results
         .iter()
@@ -596,6 +600,9 @@ pub fn lex_run(pages: &[Page]) {
 }
 
 fn lex_row(name: &str, bytes: usize, covered: usize, tokens: usize, secs: &[f64]) {
+    for (s, parser) in secs.iter().zip(PARSERS) {
+        crate::results::record("js-lex", name, bytes, parser, "seconds", *s);
+    }
     let cells: Vec<String> = secs
         .iter()
         .map(|&s| {

@@ -1,0 +1,271 @@
+{
+  "args": [
+    "realworld"
+  ],
+  "commit": "72d32f0",
+  "date": "2026-11-29T06:32:38Z",
+  "figures": [
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "seconds",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.5596881319999994
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p50_seconds",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.000190917
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p90_seconds",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.000718791
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p99_seconds",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.002605334
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "slowest_seconds",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.005251417
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 100696064.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "crashes",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "timeouts",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "refused",
+      "parser": "Parsec",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "seconds",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 1.0383553150000013
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p50_seconds",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.000332333
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p90_seconds",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.001350208
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p99_seconds",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.00464125
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "slowest_seconds",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.01460025
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 112525312.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "crashes",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "timeouts",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "refused",
+      "parser": "Lexbor",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "seconds",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 3.4016249089999957
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p50_seconds",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.001110542
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p90_seconds",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.004498292
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "p99_seconds",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.014378417
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "slowest_seconds",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.030366708
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 91521024.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "crashes",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "timeouts",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 563418351,
+      "metric": "refused",
+      "parser": "html5ever",
+      "source": "1746 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 0,
+      "metric": "pages",
+      "parser": "Lexbor",
+      "source": "pages Lexbor parses faster",
+      "value": 8.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 0,
+      "metric": "pages",
+      "parser": "Lexbor",
+      "source": "pages whose element count differs from Parsec's",
+      "value": 0.0
+    },
+    {
+      "bench": "realworld",
+      "bytes": 0,
+      "metric": "pages",
+      "parser": "html5ever",
+      "source": "pages whose element count differs from Parsec's",
+      "value": 0.0
+    }
+  ],
+  "load_average": [
+    1.85,
+    3.39,
+    4.15
+  ],
+  "machine": {
+    "arch": "aarch64",
+    "cores": 12,
+    "cpu": "Apple M2 Max",
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.7.3"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "versions": {
+    "ada": "4.1.1",
+    "cssparser": "0.38.0",
+    "html5ever": "0.40.1",
+    "lexbor": "3.0.1",
+    "oxc_parser": "0.157.0",
+    "swc_ecma_parser": "47.0.0"
+  }
+}

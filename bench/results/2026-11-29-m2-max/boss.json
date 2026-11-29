@@ -1,0 +1,199 @@
+{
+  "args": [
+    "boss"
+  ],
+  "commit": "72d32f0",
+  "date": "2026-11-29T06:32:20Z",
+  "figures": [
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "seconds_per_1000_pages",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 0.9948698829999995
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "slowest_seconds",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 0.164223833
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "peak_bytes",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 444989440.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "crashes",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "timeouts",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "refused",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "no_document",
+      "parser": "Parsec",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "seconds_per_1000_pages",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 1.9324670580000025
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "slowest_seconds",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 0.245814916
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "peak_bytes",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 916979712.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "crashes",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "timeouts",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "refused",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "no_document",
+      "parser": "Lexbor",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "seconds_per_1000_pages",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 5.994104950999998
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "slowest_seconds",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 0.805424792
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "peak_bytes",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 706019328.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "crashes",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "timeouts",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "refused",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 0.0
+    },
+    {
+      "bench": "boss",
+      "bytes": 0,
+      "metric": "no_document",
+      "parser": "html5ever",
+      "source": "1000 pages",
+      "value": 0.0
+    }
+  ],
+  "load_average": [
+    1.8,
+    3.49,
+    4.2
+  ],
+  "machine": {
+    "arch": "aarch64",
+    "cores": 12,
+    "cpu": "Apple M2 Max",
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.7.3"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "versions": {
+    "ada": "4.1.1",
+    "cssparser": "0.38.0",
+    "html5ever": "0.40.1",
+    "lexbor": "3.0.1",
+    "oxc_parser": "0.157.0",
+    "swc_ecma_parser": "47.0.0"
+  }
+}
