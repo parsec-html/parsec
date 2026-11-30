@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/parsec-html/parsec/main/assets/parsec-logo-dark.svg">
-    <img src="https://raw.githubusercontent.com/parsec-html/parsec/main/assets/parsec-logo-light.svg" alt="Parsec" height="48">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/parsec-html/parsec/main/assets/parsec-header-animated-dark.svg">
+    <img src="https://raw.githubusercontent.com/parsec-html/parsec/main/assets/parsec-header-animated-light.svg" alt="Parsec: the parsing foundation for the web" width="100%">
   </picture>
 </h1>
 
