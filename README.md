@@ -240,9 +240,11 @@ maps its C API call by call.
 
 ## What's next
 
-0.4.0 is the next release that can change the API, and the main thing
-waiting for it is a faster `parsec-js` lexer for small scripts
-([#190](https://github.com/parsec-html/parsec/issues/190)).
+On the smallest inline scripts, `parsec-js` is still behind oxc by
+about a quarter of a microsecond a script
+([#190](https://github.com/parsec-html/parsec/issues/190)). A smaller
+token type was the plan for 0.4.0, but measured it gains nothing, so
+the work left is in the parser and changes no API.
 [ROADMAP.md](https://github.com/parsec-html/parsec/blob/main/ROADMAP.md) has every milestone, and
 [the roadmap page](https://parsec.tools/roadmap/) shows where each one
 stands. [CHANGELOG.md](https://github.com/parsec-html/parsec/blob/main/CHANGELOG.md) has what changed in each release.

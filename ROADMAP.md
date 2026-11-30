@@ -297,8 +297,10 @@ real bundles ([#151](https://github.com/parsec-html/parsec/issues/151)).
   375 MB/s, 1.05 times oxc_parser's speed and 2.5 times swc's, and
   after [#249](https://github.com/parsec-html/parsec/pull/249) 380
   MB/s, 1.06 times oxc's; the smallest inline scripts are still at 0.79
-  to 0.84 times oxc's. What's left of #190 waits for 0.4.0, since it
-  changes the public `Token` and `Lexer`.
+  to 0.84 times oxc's. A smaller `Token`, and comments kept
+  out of `next_token`, were planned for 0.4.0 but measured within
+  noise, so what's left of #190 is the parser's own work per node, with
+  no API change.
   `scripts/compare-acorn.sh --bench` finds every tree in the corpus the
   same as acorn's, which finishes #152.
 
@@ -484,7 +486,7 @@ crates.io, PyPI and npm
 `parsec-html` ends with a 0.2.1 that changes no code and points to
 `parsec-web`. 0.3.1, also in November 2026, adds no API: CSS syntax and
 decoding without the HTML tree, and a faster `parsec-js`. 0.4.0 is the
-next release allowed to break the API, and holds what's left of #190.
+next release allowed to break the API, and nothing waits for it yet.
 
 ## Not planned
 
