@@ -240,7 +240,7 @@ maps its C API call by call.
 
 ## What's next
 
-`parsec-js` is 1.05 times as fast as oxc over all 11.6 MB of the
+`parsec-js` is 1.04 times as fast as oxc over all 11.6 MB of the
 bench, but oxc is still ahead on most inline scripts, by about a
 quarter of a microsecond on the smallest. Five rounds of changes didn't
 move that past noise, so
