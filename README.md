@@ -240,11 +240,13 @@ maps its C API call by call.
 
 ## What's next
 
-On the smallest inline scripts, `parsec-js` is still behind oxc by
-about a quarter of a microsecond a script
-([#190](https://github.com/parsec-html/parsec/issues/190)). A smaller
-token type was the plan for 0.4.0, but measured it gains nothing, so
-the work left is in the parser and changes no API.
+`parsec-js` is 1.05 times as fast as oxc over all 11.6 MB of the
+bench, but oxc is still ahead on most inline scripts, by about a
+quarter of a microsecond on the smallest. Five rounds of changes didn't
+move that past noise, so
+[#190](https://github.com/parsec-html/parsec/issues/190) is closed and
+the [benchmarks](https://parsec.tools/benchmarks/) show the gap on
+every run.
 [ROADMAP.md](https://github.com/parsec-html/parsec/blob/main/ROADMAP.md) has every milestone, and
 [the roadmap page](https://parsec.tools/roadmap/) shows where each one
 stands. [CHANGELOG.md](https://github.com/parsec-html/parsec/blob/main/CHANGELOG.md) has what changed in each release.
