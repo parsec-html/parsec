@@ -299,8 +299,9 @@ real bundles ([#151](https://github.com/parsec-html/parsec/issues/151)).
   MB/s, 1.06 times oxc's; the smallest inline scripts are still at 0.79
   to 0.84 times oxc's. A smaller `Token`, and comments kept
   out of `next_token`, were planned for 0.4.0 but measured within
-  noise, so what's left of #190 is the parser's own work per node, with
-  no API change.
+  noise, as four smaller changes had before them, so #190 is closed
+  (4 December 2026): 1.05 times oxc's speed over the whole bench, 0.76
+  to 0.96 times on nine of the eleven inline scripts.
   `scripts/compare-acorn.sh --bench` finds every tree in the corpus the
   same as acorn's, which finishes #152.
 
