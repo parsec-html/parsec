@@ -40,7 +40,7 @@ if (files.length === 0) {
   const root = process.env.TEST262;
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-  const past2025 = /decorators|explicit-resource-management|source-phase-imports|import-defer|export-defer/;
+  const past2025 = /decorators|explicit-resource-management|source-phase-imports|import-defer|export-defer|regexp-buffer-boundaries/;
   files = walk(root).flatMap((f) => {
     if (!f.endsWith(".js") || f.endsWith("_FIXTURE.js")) return [];
     const meta = (/\/\*---([\s\S]*?)---\*\//.exec(fs.readFileSync(f, "utf8")) || ["", ""])[1];

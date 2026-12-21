@@ -16,7 +16,7 @@
 //!   to parse, or use syntax past ES2025, and only the tests importing
 //!   them say which. They're skipped.
 //! - Files for features past ECMAScript 2025 that change the syntax
-//!   (decorators, `using`) are skipped.
+//!   (decorators, `using`, RegExp's `\A`, `\z` and `\Z`) are skipped.
 
 #[path = "../../parsec/tests/summary/mod.rs"]
 mod summary;
@@ -43,6 +43,7 @@ const NOT_IN_ES2025: &[&str] = &[
     "source-phase-imports-module-source",
     "import-defer",
     "export-defer",
+    "regexp-buffer-boundaries",
 ];
 
 /// What a test file's frontmatter says, as far as the lexer cares.
