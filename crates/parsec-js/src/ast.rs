@@ -73,12 +73,16 @@ pub enum CommentKind {
     HtmlClose,
 }
 
-/// `var`, `let` or `const`.
+/// `var`, `let`, `const`, `using` or `await using`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum VarKind {
     Var,
     Let,
     Const,
+    /// Explicit Resource Management's `using`.
+    Using,
+    /// `await using`, in an async function or a module.
+    AwaitUsing,
 }
 
 impl VarKind {
@@ -87,7 +91,14 @@ impl VarKind {
             VarKind::Var => "var",
             VarKind::Let => "let",
             VarKind::Const => "const",
+            VarKind::Using => "using",
+            VarKind::AwaitUsing => "await using",
         }
+    }
+
+    /// `using` or `await using`.
+    pub const fn is_using(self) -> bool {
+        matches!(self, VarKind::Using | VarKind::AwaitUsing)
     }
 }
 

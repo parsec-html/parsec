@@ -303,7 +303,17 @@ impl Ast {
             Resume {
                 start: span.start,
                 body,
-                ctx: walk.ctx,
+                ctx: Ctx {
+                    // A script's top level and a `case` clause hold no
+                    // `using` declarations.
+                    no_using: !body
+                        && match *self.node(parent) {
+                            Node::Program { source_type, .. } => source_type == SourceType::Script,
+                            Node::SwitchCase { .. } => true,
+                            _ => false,
+                        },
+                    ..walk.ctx
+                },
                 labels: walk.labels,
                 classes: walk.classes.len(),
                 depth: if top { 0 } else { bound },

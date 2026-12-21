@@ -13,10 +13,12 @@
 //!   None is skipped for the kind of error it has.
 //! - A module (`flags: [module]`) is parsed once, as a module. The
 //!   `_FIXTURE.js` files modules import aren't tests: some are meant not
-//!   to parse, or use syntax past ES2025, and only the tests importing
+//!   to parse, or use syntax Parsec doesn't parse yet, and only the tests importing
 //!   them say which. They're skipped.
-//! - Files for features past ECMAScript 2025 that change the syntax
-//!   (decorators, `using`, RegExp's `\A`, `\z` and `\Z`) are skipped.
+//! - Files for features past ECMAScript 2025 that change the syntax and
+//!   that Parsec doesn't parse yet (decorators, source phase imports,
+//!   `import defer`, RegExp's `\A`, `\z` and `\Z`) are skipped. `using`
+//!   declarations, finished for ECMAScript 2027, are parsed and tested.
 
 #[path = "../../parsec/tests/summary/mod.rs"]
 mod summary;
@@ -35,10 +37,9 @@ fn check(src: &str, options: &Options) -> Result<(), Diagnostic> {
     }
 }
 
-/// Features whose tests use syntax ECMAScript 2025 doesn't have.
-const NOT_IN_ES2025: &[&str] = &[
+/// Features whose tests use syntax Parsec doesn't parse yet.
+const NOT_PARSED: &[&str] = &[
     "decorators",
-    "explicit-resource-management",
     "source-phase-imports",
     "source-phase-imports-module-source",
     "import-defer",
@@ -203,10 +204,7 @@ fn test262() {
             continue;
         }
         let m = meta(&src);
-        if m.features
-            .iter()
-            .any(|f| NOT_IN_ES2025.contains(&f.as_str()))
-        {
+        if m.features.iter().any(|f| NOT_PARSED.contains(&f.as_str())) {
             skipped_features += 1;
             continue;
         }
@@ -229,7 +227,7 @@ fn test262() {
     let skipped = skipped_features + skipped_fixtures;
     eprintln!(
         "test262 parsed: {passed} passed, {} failed, {skipped} skipped \
-         ({skipped_fixtures} module fixtures, {skipped_features} past ES2025 or not UTF-8); \
+         ({skipped_fixtures} module fixtures, {skipped_features} not parsed yet or not UTF-8); \
          {negatives_caught} of {negatives} parse negatives caught",
         failed.len()
     );
@@ -238,7 +236,7 @@ fn test262() {
         passed,
         failed: failed.len(),
         skipped,
-        skipped_because: "module fixtures, features past ES2025, and files that aren't UTF-8",
+        skipped_because: "module fixtures, features Parsec doesn't parse yet, and files that aren't UTF-8",
         data: &root,
     });
     assert!(
