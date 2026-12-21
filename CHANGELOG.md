@@ -4,6 +4,33 @@ Every change people using Parsec would notice, newest first. Version
 numbers follow [Semantic Versioning](https://semver.org/); until 1.0, a
 minor release can break the API and a patch release won't.
 
+## 0.4.0 - 2026-12-21
+
+`parsec-js` reads `using` and `await using` declarations, the Explicit
+Resource Management syntax TC39 finished for ECMAScript 2027. Before, a
+script with one was a syntax error. It's 0.4.0 and not 0.3.2 because
+the syntax tree has two new kinds of declaration, and Rust code that
+matches every kind needs to know them. The Python, Node, WebAssembly
+and C bindings hand the tree over as ESTree JSON, so nothing changes
+there.
+
+### Added
+
+- `using x = resource()` and `await using x = resource()` in blocks,
+  functions, modules and `for` heads, with the early
+  errors the specification gives them: not at a script's top level, not
+  directly in a `case` clause, not with a pattern, not without an
+  initializer, not in `for-in`. `using` on its own, or followed by a
+  line break, is still a name, as it was. In ESTree JSON the
+  declaration's `kind` is `"using"` or `"await using"`, as acorn has
+  it. test262's 484 files for the feature run now and pass (#278).
+
+### Changed
+
+- **Breaking:** `parsec_js::ast::VarKind` has two more variants, `Using`
+  and `AwaitUsing`. A `match` over it that names every variant needs two
+  more arms (#278).
+
 ## 0.3.1 - 2026-11-28
 
 Faster, and lighter if you want it to be. Nothing in the API moved, so

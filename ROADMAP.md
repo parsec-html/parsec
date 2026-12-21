@@ -305,7 +305,7 @@ real bundles ([#151](https://github.com/parsec-html/parsec/issues/151)).
   run in `bench/results/2026-11-29-m2-max`.
   `scripts/compare-acorn.sh --bench` finds every tree in the corpus the
   same as acorn's, which finishes #152.
-- Done, not released yet: `using` and `await using` declarations,
+- Released in 0.4.0: `using` and `await using` declarations,
   Explicit Resource Management, which TC39 finished in 2026 for
   ECMAScript 2027. They're read in blocks, functions, modules and
   `for` heads, and refused at a script's top level, directly in a
@@ -315,7 +315,7 @@ real bundles ([#151](https://github.com/parsec-html/parsec/issues/151)).
   where 52,804 did. `scripts/compare-acorn.sh` reads test262 with
   acorn's newest grammar and finds the trees the same on all 48,495
   files both parse. `VarKind` has two more variants, `Using` and
-  `AwaitUsing`, so this waits for 0.4.0.
+  `AwaitUsing`, which is why it's 0.4.0.
 
 ## M11. JavaScript scope and modules
 
@@ -498,9 +498,9 @@ crates.io, PyPI and npm
 ([#213](https://github.com/parsec-html/parsec/issues/213)).
 `parsec-html` ends with a 0.2.1 that changes no code and points to
 `parsec-web`. 0.3.1, also in November 2026, adds no API: CSS syntax and
-decoding without the HTML tree, and a faster `parsec-js`. 0.4.0 is the
-next release allowed to break the API; `using` declarations, which add
-two variants to `parsec_js::ast::VarKind`, wait for it.
+decoding without the HTML tree, and a faster `parsec-js`. 0.4.0, in December 2026,
+adds `using` and `await using` declarations, and with them two variants
+of `parsec_js::ast::VarKind`, its one break.
 
 ## Not planned
 
