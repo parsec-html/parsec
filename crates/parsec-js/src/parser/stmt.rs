@@ -9,7 +9,7 @@ use parsec_base::{Diagnostic, Span};
 
 use super::{Ctx, Label, Parser, R, Stop};
 use crate::ast::{FunctionKind, Node, NodeId, VarKind};
-use crate::token::{Flags, Keyword, Kind, Punct};
+use crate::token::{Flags, Keyword, Kind, Punct, Token};
 
 impl Parser<'_> {
     /// StatementListItems into the scratch list, up to a `}` or the end,
@@ -225,6 +225,70 @@ impl Parser<'_> {
         }
     }
 
+    /// The token is `using`, spelled without escapes, starting a `using`
+    /// declaration: a name to bind follows on the same line. In a `for`
+    /// head, `using of` declares `of` only when an initializer or another
+    /// declarator follows, as `for (using of of xs)` reads `using` as the
+    /// target.
+    fn at_using(&self, for_head: bool) -> bool {
+        self.is_using(self.tok) && self.binding_follows(1, for_head)
+    }
+
+    /// The token is `await` starting an `await using` declaration, where
+    /// `await` is an operator: `using` follows on the same line, then a
+    /// name to bind.
+    fn at_await_using(&self, for_head: bool) -> bool {
+        if !self.at_kw(Keyword::Await) || !self.ctx.await_ || self.ctx.static_block {
+            return false;
+        }
+        let next = self.peek();
+        self.is_using(next) && !next.newline_before() && self.binding_follows(2, for_head)
+    }
+
+    fn is_using(&self, t: Token) -> bool {
+        t.kind == Kind::Ident
+            && !t.flags.contains(Flags::ESCAPED)
+            && t.span.text(self.src) == "using"
+    }
+
+    /// The `n`th token on is a binding identifier on the same line.
+    fn binding_follows(&self, n: usize, for_head: bool) -> bool {
+        let t = self.peek_nth(n);
+        if t.newline_before() {
+            return false;
+        }
+        match t.kind {
+            Kind::Keyword(Keyword::Of) if for_head => {
+                let after = self.peek_nth(n + 1).kind;
+                matches!(after, Kind::Punct(Punct::Eq | Punct::Semicolon | Punct::Comma))
+                    // `for (await using of of xs)` declares `of`.
+                    || (n == 2 && after == Kind::Keyword(Keyword::Of))
+            }
+            Kind::Ident => true,
+            Kind::Keyword(k) => {
+                !k.is_reserved() || matches!(k, Keyword::Yield | Keyword::Await | Keyword::Let)
+            }
+            _ => false,
+        }
+    }
+
+    /// A `using` or `await using` declaration, which a script's top level
+    /// and a `case` clause can't hold.
+    fn using_declaration(&mut self, kind: VarKind, no_using: bool) -> R<NodeId> {
+        if no_using {
+            let span = self.tok.span;
+            return self.err(
+                "using-not-allowed",
+                span,
+                format!(
+                    "`{}` can't be at a script's top level or directly in a `case` or `default` clause",
+                    kind.as_str()
+                ),
+            );
+        }
+        self.declaration_statement(kind)
+    }
+
     /// The token is `async` and `function` follows on the same line.
     fn at_async_function(&self) -> bool {
         if !self.at_kw(Keyword::Async) {
@@ -235,8 +299,21 @@ impl Parser<'_> {
     }
 
     pub(super) fn statement_list_item(&mut self) -> R<NodeId> {
+        // Only the items of the list itself; a block inside one can hold
+        // `using` declarations.
+        let no_using = std::mem::take(&mut self.ctx.no_using);
+        let item = self.list_item_in(no_using);
+        self.ctx.no_using = no_using;
+        item
+    }
+
+    fn list_item_in(&mut self, no_using: bool) -> R<NodeId> {
         let start = self.tok.span.start;
         match self.tok.kind {
+            Kind::Ident if self.at_using(false) => self.using_declaration(VarKind::Using, no_using),
+            Kind::Keyword(Keyword::Await) if self.at_await_using(false) => {
+                self.using_declaration(VarKind::AwaitUsing, no_using)
+            }
             Kind::Keyword(Keyword::Function) => {
                 self.function(start, false, FunctionKind::Declaration, false)
             }
@@ -598,10 +675,21 @@ impl Parser<'_> {
     ) -> R<NodeId> {
         let start = self.tok.span.start;
         self.bump()?;
+        if kind == VarKind::AwaitUsing {
+            self.bump()?;
+        }
         let mark = self.scratch.len();
         loop {
             let dstart = self.tok.span.start;
             let id = self.binding_target()?;
+            if kind.is_using() && !matches!(self.node(id), Node::Identifier) {
+                let span = self.span(id);
+                return self.err(
+                    "using-pattern",
+                    span,
+                    format!("`{}` binds names, not patterns", kind.as_str()),
+                );
+            }
             if kind != VarKind::Var {
                 self.check_not_let(id)?;
             }
@@ -638,6 +726,14 @@ impl Parser<'_> {
         if kind == VarKind::Const {
             let span = self.span(id);
             return self.err("const-without-init", span, "a `const` needs an initializer");
+        }
+        if kind.is_using() {
+            let span = self.span(id);
+            return self.err(
+                "using-without-init",
+                span,
+                format!("`{}` needs an initializer", kind.as_str()),
+            );
         }
         if !matches!(self.node(id), Node::Identifier) {
             let span = self.span(id);
@@ -698,6 +794,11 @@ impl Parser<'_> {
         } else if self.at_kw(Keyword::Let) && self.let_declaration() {
             decl = Some(VarKind::Let);
             Some(self.variable_declaration(VarKind::Let, true, true)?)
+        } else if let Some(kind) = (self.at_using(true).then_some(VarKind::Using))
+            .or_else(|| self.at_await_using(true).then_some(VarKind::AwaitUsing))
+        {
+            decl = Some(kind);
+            Some(self.variable_declaration(kind, true, true)?)
         } else {
             cover_mark = Some(self.pending.len());
             Some(self.expression_cover(true)?)
@@ -709,6 +810,14 @@ impl Parser<'_> {
             }
             match decl {
                 Some(kind) => {
+                    if !of && kind.is_using() {
+                        let span = self.span(left);
+                        return self.err(
+                            "using-for-in",
+                            span,
+                            format!("a for-in can't declare with `{}`", kind.as_str()),
+                        );
+                    }
                     let Node::VariableDeclaration { declarations, .. } = self.node(left) else {
                         unreachable!()
                     };
@@ -872,8 +981,10 @@ impl Parser<'_> {
                 && !self.at_kw(Keyword::Default)
                 && self.tok.kind != Kind::Eof
             {
-                let item = self.statement_list_item()?;
-                self.scratch.push(item);
+                self.ctx.no_using = true;
+                let item = self.statement_list_item();
+                self.ctx.no_using = false;
+                self.scratch.push(item?);
             }
             let consequent = self.take_list(cmark);
             let case = self.finish(cstart, Node::SwitchCase { test, consequent });

@@ -33,7 +33,8 @@
 //! ");
 //! ```
 //!
-//! The section in each row is ECMAScript 2025's, where the rule is.
+//! The section in each row is ECMAScript 2025's, where the rule is; the
+//! `using` rows link to the current draft, as ECMAScript 2027 has them.
 //!
 //! # The lexer's
 //!
@@ -113,6 +114,10 @@
 //! | `for-in-of-declarations` | a for-in or for-of head that declares more than one binding | [14.7.5] |
 //! | `for-in-of-initializer` | an initializer in a for-in or for-of head, except Annex B's `for (var a = 1 in b)` | [14.7.5], [B.3.5] |
 //! | `for-of-ambiguous` | a for-of head that starts with `let`, or is `async of` | [14.7.5] |
+//! | `using-not-allowed` | a `using` or `await using` declaration at a script's top level or directly in a `case` or `default` clause | [using-scripts], [using-switch] |
+//! | `using-without-init` | a `using` or `await using` declaration without an initializer, outside a for-of head | [using-decl] |
+//! | `using-pattern` | a destructuring pattern in a `using` or `await using` declaration | [using-decl] |
+//! | `using-for-in` | `using` or `await using` in a for-in head | [using-for] |
 //! | `jump-outside-loop` | `break` outside a loop or a switch, or `continue` outside a loop | [14.8.1], [14.9.1] |
 //! | `continue-not-loop` | `continue a` where `a` isn't on a loop | [15.2.1], [16.1.1] |
 //! | `undefined-label` | a `break` or `continue` to a label that isn't around it | [15.2.1], [16.1.1] |
@@ -178,6 +183,10 @@
 //! [14.3.3]: https://tc39.es/ecma262/2025/#sec-destructuring-binding-patterns
 //! [14.6.1]: https://tc39.es/ecma262/2025/#sec-if-statement-static-semantics-early-errors
 //! [14.7.5]: https://tc39.es/ecma262/2025/#sec-for-in-and-for-of-statements
+//! [using-decl]: https://tc39.es/ecma262/#sec-let-and-const-declarations-static-semantics-early-errors
+//! [using-for]: https://tc39.es/ecma262/#sec-for-in-and-for-of-statements
+//! [using-scripts]: https://tc39.es/ecma262/#sec-scripts-static-semantics-early-errors
+//! [using-switch]: https://tc39.es/ecma262/#sec-switch-statement-static-semantics-early-errors
 //! [14.7.5.1]: https://tc39.es/ecma262/2025/#sec-for-in-and-for-of-statements-static-semantics-early-errors
 //! [14.8.1]: https://tc39.es/ecma262/2025/#sec-continue-statement-static-semantics-early-errors
 //! [14.9.1]: https://tc39.es/ecma262/2025/#sec-break-statement-static-semantics-early-errors

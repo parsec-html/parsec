@@ -1163,3 +1163,87 @@ fn a_parse_after_others_on_the_thread_is_the_same() {
     assert!(parse_script(&long).is_ok());
     assert_eq!(tree(src), fresh);
 }
+
+// Explicit Resource Management: `using` and `await using`.
+
+/// The `kind` of the first declaration in `src`, parsed as a module.
+fn declared_kind(src: &str) -> String {
+    let json = module(src).unwrap().to_estree(src);
+    let start = json.find(r#""type":"VariableDeclaration""#).expect(src);
+    let kind = &json[start..];
+    let at = kind.find(r#""kind":""#).unwrap() + 8;
+    kind[at..at + kind[at..].find('"').unwrap()].to_string()
+}
+
+#[test]
+fn using_declarations() {
+    ok(&[
+        "{ using x = a; }",
+        "{ using x = a, y = b; }",
+        "function f() { using x = a; }",
+        "async function f() { await using x = a; }",
+        "{ using of = a; }",
+        "for (using x of xs);",
+        "for (using x = a; ;);",
+        "async function f() { for await (using x of xs); }",
+        "async function f() { for (await using x of xs); }",
+        "async function f() { for (await using of of xs); }",
+        "switch (a) { case 1: { using x = b; } }",
+    ]);
+    ok_module(&[
+        "using x = a;",
+        "await using x = a;",
+        "export const y = 1; using x = a;",
+    ]);
+    assert_eq!(declared_kind("using x = a;"), "using");
+    assert_eq!(declared_kind("await using x = a;"), "await using");
+}
+
+#[test]
+fn using_is_still_a_name() {
+    ok(&[
+        "using;",
+        "using = 1;",
+        "using[x];",
+        "using(x);",
+        "using.x;",
+        "var using;",
+        "let using;",
+        // A line break after `using` ends the statement there.
+        "using\nx = 1;",
+        "{ using\nx = 1; }",
+        // `for (using of xs)` iterates into `using`.
+        "for (using of xs);",
+        // Escaped, it's only a name.
+        "{ \\u0075sing\nx = 1; }",
+        // Outside an async function `await using` isn't one.
+        "function f() { await; }",
+        // In a statement position, a declaration can't start.
+        "if (a) using\nx = 1;",
+    ]);
+    ok_module(&["await using;", "await\nusing;"]);
+}
+
+#[test]
+fn using_where_it_cant_be() {
+    bad(
+        "using-not-allowed",
+        &["using x = a;", "switch (a) { case 1: using x = b; }"],
+    );
+    bad(
+        "using-not-allowed",
+        &["switch (a) { default: using x = b; }"],
+    );
+    bad(
+        "using-without-init",
+        &["{ using x; }", "{ using x = a, y; }"],
+    );
+    bad("using-pattern", &["{ using x = a, [y] = b; }"]);
+    bad("using-for-in", &["for (using x in xs);"]);
+    bad("let-binding", &["{ using let = a; }"]);
+    bad_module(
+        "using-not-allowed",
+        &["switch (a) { case 1: await using x = b; }"],
+    );
+    bad_module("unexpected-token", &["export using x = a;"]);
+}

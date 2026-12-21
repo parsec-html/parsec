@@ -208,6 +208,10 @@ pub(crate) struct Ctx {
     pub breakable: u32,
     /// Where this function's labels start in [`Parser::labels`].
     pub labels: usize,
+    /// The statement list items being read can't be `using`
+    /// declarations: a script's top level, or a `case` or `default`
+    /// clause (ContainsUsing).
+    pub no_using: bool,
 }
 
 /// A label in scope, where it is, and whether it labels a loop.
@@ -452,6 +456,7 @@ impl<'a> Parser<'a> {
         }
         self.advance()?;
         let mark = self.scratch.len();
+        self.ctx.no_using = !self.module;
         self.statement_list(true)?;
         // Recovering, a `}` with nothing to close is one more error.
         while self.recover && self.at(Punct::RBrace) {
@@ -660,6 +665,22 @@ impl<'a> Parser<'a> {
 
     fn at(&self, p: Punct) -> bool {
         self.tok.kind == Kind::Punct(p)
+    }
+
+    /// The `n`th token after the one being looked at, `peek` being the
+    /// first.
+    fn peek_nth(&self, n: usize) -> Token {
+        let mut lexer = self.lexer.fork();
+        let mut seen = 0;
+        loop {
+            let t = lexer.next_token(Goal::Div);
+            if !t.is_trivia() {
+                seen += 1;
+                if seen == n || t.kind == Kind::Eof {
+                    return t;
+                }
+            }
+        }
     }
 
     /// The token is the keyword `k`, spelled without escapes.

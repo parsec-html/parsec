@@ -700,7 +700,7 @@ impl<'a> Builder<'a> {
         matches!(
             self.node(id),
             Node::VariableDeclaration {
-                kind: VarKind::Let | VarKind::Const,
+                kind: VarKind::Let | VarKind::Const | VarKind::Using | VarKind::AwaitUsing,
                 ..
             }
         )
@@ -1335,6 +1335,7 @@ const fn var_kind(kind: VarKind) -> BindingKind {
     match kind {
         VarKind::Var => BindingKind::Var,
         VarKind::Let => BindingKind::Let,
-        VarKind::Const => BindingKind::Const,
+        // A `using` binding can't be assigned to, as a `const` can't.
+        VarKind::Const | VarKind::Using | VarKind::AwaitUsing => BindingKind::Const,
     }
 }
