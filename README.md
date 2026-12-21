@@ -44,14 +44,14 @@ real web.
 |---|---|---|---|
 | [HTML](https://parsec.tools/html/) | The HTML Standard's tokenizer and tree builder, fragments, streaming, CSS selectors Level 4, declarative shadow DOM, editing and serializing | `parsec-web-core` | html5lib tree construction: 3,898 pass, none fail |
 | [CSS](https://parsec.tools/css/) | Syntax Level 3, a typed value for all 822 properties, media queries and the cascade through to computed values | `parsec-web-css` | web-platform-tests CSS parsing: 14,758 pass, 135 don't yet |
-| [JavaScript](https://parsec.tools/javascript/) | ECMAScript 2025 scripts and modules (and `using` declarations, done, not released yet) to a tree with spans, ESTree JSON, scopes, module records, and page state read without running anything | `parsec-js` | test262: 52,782 pass, none fail |
+| [JavaScript](https://parsec.tools/javascript/) | ECMAScript 2025 scripts and modules, and `using` declarations, to a tree with spans, ESTree JSON, scopes, module records, and page state read without running anything | `parsec-js` | test262: 52,782 pass, none fail |
 | [XML](https://parsec.tools/xml/) | XML 1.0 with namespaces, not validating, with a span on every node, and XPath 1.0 over it | `parsec-xml` | W3C XML conformance: 1,915 pass, none fail |
 | [URL](https://parsec.tools/url/) | The WHATWG URL Standard: parsing, setters, `URLSearchParams` and IDNA | `parsec-url` | web-platform-tests URL: 4,565 pass, none fail |
 | [Encoding](https://parsec.tools/encoding/) | A page's encoding found the way a browser finds it, then decoded, whole or as the bytes arrive | `parsec-web-encoding` | WPT legacy multi-byte: 62,352 pass, none fail |
 
 XPath 1.0 has its own crate too, `parsec-xpath`, and `parsec-web` is
 the one most people install: HTML, CSS, encodings, URLs and XPath
-together. Everything in the table is released, in 0.3.1. Those counts
+together. Everything in the table is released, in 0.4.0. Those counts
 come from the 35 suites Parsec runs; the
 [standards page](https://parsec.tools/standards/) has all of them,
 679,730 passing tests in all, with what each one skips and why.

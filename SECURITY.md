@@ -32,14 +32,15 @@ bug rather than a security problem. Please open an ordinary issue for it.
 
 | Version | Fixes |
 |---|---|
-| 0.3.x (`parsec-web`) | yes |
+| 0.4.x (`parsec-web`) | yes |
+| 0.3.x (`parsec-web`) | no: 0.4.0 has every fix since. Its one break is two variants of `parsec_js::ast::VarKind` |
 | 0.2.x (`parsec-html`) | no: 0.3.0 has its fixes. The last 0.2 patch changes no code; it only points to `parsec-web` |
 | 0.1.x | no: 0.2.0 has its fixes, [GHSA-6672-j8r3-hg5v](https://github.com/parsec-html/parsec/security/advisories/GHSA-6672-j8r3-hg5v) among them |
 | 0.0.0 | no: it's an empty placeholder on crates.io |
 
 Fixes go into the newest minor release, as a patch release, on every
 registry at once. Until Parsec reaches 1.0, older minor releases don't
-get backports: with 0.3 out, 0.2 no longer gets them.
+get backports: with 0.4 out, 0.3 no longer gets them.
 
 ## Verifying a release
 
@@ -54,16 +55,16 @@ Each can be checked on its own.
 `main` rather than from the tag, as the release workflow does:
 
 ```sh
-git fetch origin tag v0.3.1
+git fetch origin tag v0.4.0
 git show origin/main:.github/allowed_signers > allowed_signers
-git -c gpg.ssh.allowedSignersFile=allowed_signers tag -v v0.3.1
+git -c gpg.ssh.allowedSignersFile=allowed_signers tag -v v0.4.0
 ```
 
 **The crates** were built by the release workflow from that tag, and
 GitHub signed a record of each:
 
 ```sh
-gh attestation verify parsec-web-0.3.1.crate --repo parsec-html/parsec \
+gh attestation verify parsec-web-0.4.0.crate --repo parsec-html/parsec \
   --signer-workflow parsec-html/parsec/.github/workflows/release.yml
 ```
 
@@ -72,7 +73,7 @@ per platform, listed in `parsec-capi-SHA256SUMS`) are built and attested
 the same way, by their own workflow:
 
 ```sh
-gh attestation verify parsec-capi-0.3.1-x86_64-unknown-linux-gnu.tar.gz \
+gh attestation verify parsec-capi-0.4.0-x86_64-unknown-linux-gnu.tar.gz \
   --repo parsec-html/parsec \
   --signer-workflow parsec-html/parsec/.github/workflows/release-capi.yml
 ```
@@ -86,7 +87,7 @@ check one yourself (crates.io refuses a request without a user agent
 that says who's asking, so put yours in):
 
 ```sh
-curl -s -A "release check (you@example.com)" https://crates.io/api/v1/crates/parsec-web/0.3.1 | jq -r .version.checksum
+curl -s -A "release check (you@example.com)" https://crates.io/api/v1/crates/parsec-web/0.4.0 | jq -r .version.checksum
 ```
 
 **PyPI and npm** packages are published by trusted publishing from
@@ -101,7 +102,7 @@ npm audit signatures    # in a project that depends on parsec-web
 **A rebuild** gives the same file, byte for byte. At the tag, run
 
 ```sh
-git checkout v0.3.1
+git checkout v0.4.0
 scripts/package-twice.sh
 ```
 
