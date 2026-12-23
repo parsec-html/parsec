@@ -1,0 +1,8 @@
+{
+  "name": "parsec-js-acorn",
+  "private": true,
+  "description": "acorn, pinned, for compare-acorn.sh and gen-estree-fixtures.sh",
+  "dependencies": {
+    "acorn": "8.19.0"
+  }
+}
