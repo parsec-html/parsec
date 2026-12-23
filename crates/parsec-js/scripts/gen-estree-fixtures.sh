@@ -7,17 +7,17 @@
 # module, which tests/estree.rs checks parsec-js's ESTree output against.
 # locations.js gets `loc` too.
 #
-# Needs Node and npm. acorn is pinned here; a new version is a new
-# fixture set, reviewed as one.
+# Needs Node and npm. acorn is pinned in scripts/acorn/package-lock.json;
+# a new version is a new fixture set, reviewed as one.
 #
 #   crates/parsec-js/scripts/gen-estree-fixtures.sh
 
 set -eu
-ACORN=8.19.0
 here=$(cd "$(dirname "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-(cd "$tmp" && npm init -y > /dev/null && npm install --silent --no-audit --no-fund "acorn@$ACORN")
+cp "$here/scripts/acorn/package.json" "$here/scripts/acorn/package-lock.json" "$tmp/"
+(cd "$tmp" && npm ci --silent --no-audit --no-fund)
 ACORN_DIR="$tmp/node_modules/acorn" node - "$here/tests/estree" <<'JS'
 const acorn = require(process.env.ACORN_DIR);
 const fs = require("fs");

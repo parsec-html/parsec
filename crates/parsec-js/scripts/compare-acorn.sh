@@ -9,15 +9,14 @@
 # benchmark's corpus: bench/scripts.txt's bundles and each real page's
 # inline scripts, after bench/fetch-pages.sh.
 #
-# Needs Node and npm; acorn is pinned to the version the fixtures in
-# tests/estree come from.
+# Needs Node and npm; acorn is pinned, in scripts/acorn/package-lock.json,
+# to the version the fixtures in tests/estree come from.
 #
 #   crates/parsec-js/scripts/compare-acorn.sh
 #   crates/parsec-js/scripts/compare-acorn.sh bundle.js other.js
 #   crates/parsec-js/scripts/compare-acorn.sh --bench
 
 set -eu
-ACORN=8.19.0
 here=$(cd "$(dirname "$0")/.." && pwd)
 cargo build --quiet --release --example estree --manifest-path "$here/Cargo.toml"
 bin=$(cargo metadata --format-version 1 --manifest-path "$here/Cargo.toml" | sed 's/.*"target_directory":"\([^"]*\)".*/\1/')/release/examples/estree
@@ -27,7 +26,8 @@ if [ "${1:-}" = --bench ]; then
     cargo run --quiet --release --manifest-path "$here/../../bench/Cargo.toml" -- js-dump "$tmp/bench"
     set -- "$tmp"/bench/*
 fi
-(cd "$tmp" && npm init -y > /dev/null && npm install --silent --no-audit --no-fund "acorn@$ACORN")
+cp "$here/scripts/acorn/package.json" "$here/scripts/acorn/package-lock.json" "$tmp/"
+(cd "$tmp" && npm ci --silent --no-audit --no-fund)
 ACORN_DIR="$tmp/node_modules/acorn" BIN="$bin" TEST262="$here/tests/test262/test" node - "$@" <<'JS'
 const acorn = require(process.env.ACORN_DIR);
 const fs = require("fs");
