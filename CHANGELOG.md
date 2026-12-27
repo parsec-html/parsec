@@ -4,6 +4,20 @@ Every change people using Parsec would notice, newest first. Version
 numbers follow [Semantic Versioning](https://semver.org/); until 1.0, a
 minor release can break the API and a patch release won't.
 
+## Unreleased
+
+### Added
+
+- XPath `$variables` from JavaScript and C, as Python and Rust already
+  had them ([#289](https://github.com/parsec-html/parsec/issues/289)).
+  `doc.xpath(expr, variables)` and `node.xpath(expr, variables)` take a
+  plain object of strings, numbers and booleans, in the WebAssembly
+  build and the native Node build alike. In C,
+  `parsec_xpath_evaluate_with` takes an array of
+  `parsec_xpath_variable`; `parsec_xpath_evaluate` is unchanged. A
+  variable the expression uses and isn't given is an error with the
+  same message as Python's.
+
 ## 0.4.0 - 2026-12-21
 
 `parsec-js` reads `using` and `await using` declarations, the Explicit

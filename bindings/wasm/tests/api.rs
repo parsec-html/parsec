@@ -180,20 +180,26 @@ fn fragments() {
 #[wasm_bindgen_test]
 fn xpath_scalars_and_edits() {
     let doc = parse("<ul><li class=a>1<li>2</ul>", None).unwrap();
-    assert_eq!(doc.xpath("count(//li)").unwrap().as_f64(), Some(2.0));
+    assert_eq!(doc.xpath("count(//li)", None).unwrap().as_f64(), Some(2.0));
     assert_eq!(
-        doc.xpath("string(//li[2])").unwrap().as_string().as_deref(),
+        doc.xpath("string(//li[2])", None)
+            .unwrap()
+            .as_string()
+            .as_deref(),
         Some("2")
     );
-    assert_eq!(doc.xpath("boolean(//ol)").unwrap().as_bool(), Some(false));
+    assert_eq!(
+        doc.xpath("boolean(//ol)", None).unwrap().as_bool(),
+        Some(false)
+    );
     let ul = doc.select_first("ul", None).unwrap().unwrap();
-    assert_eq!(ul.xpath("count(li)").unwrap().as_f64(), Some(2.0));
+    assert_eq!(ul.xpath("count(li)", None).unwrap().as_f64(), Some(2.0));
     // An edit drops the index, so the next query sees it.
     ul.remove();
-    assert_eq!(doc.xpath("count(//li)").unwrap().as_f64(), Some(0.0));
-    assert_eq!(ul.xpath("count(//li)").unwrap().as_f64(), Some(2.0));
-    assert!(doc.xpath("//li[").is_err());
-    assert!(doc.xpath("$v").is_err());
+    assert_eq!(doc.xpath("count(//li)", None).unwrap().as_f64(), Some(0.0));
+    assert_eq!(ul.xpath("count(//li)", None).unwrap().as_f64(), Some(2.0));
+    assert!(doc.xpath("//li[", None).is_err());
+    assert!(doc.xpath("$v", None).is_err());
 }
 
 #[wasm_bindgen_test]

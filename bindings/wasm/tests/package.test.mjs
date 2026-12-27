@@ -168,6 +168,20 @@ test("xpath", () => {
   assert.throws(() => doc.xpath("//li["), /XPath/);
 });
 
+test("xpath variables", () => {
+  const doc = parse(`<dl><dt>it's "quoted"</dt><dd>yes</dd><dt>n</dt><dd>2</dd></dl>`);
+  // A value with both quote kinds can't be written into the query, only bound.
+  const label = `it's "quoted"`;
+  assert.equal(doc.xpath("string(//dt[.=$label]/following-sibling::dd[1])", { label }), "yes");
+  assert.equal(doc.xpath("count(//dd[. = $n])", { n: 2 }), 1);
+  assert.equal(doc.xpath("$on and not($off)", { on: true, off: false }), true);
+  const dl = doc.select("dl")[0];
+  assert.equal(dl.xpath("string(dt[2])", {}), "n");
+  assert.equal(dl.xpath("string(dt[$i])", { i: 1 }), label);
+  assert.throws(() => doc.xpath("//li[@x=$y]"), /no value given for \$y/);
+  assert.throws(() => doc.xpath("$v", { v: [1] }), /string, a number or a boolean/);
+});
+
 test("CommonJS require works too", () => {
   const require = createRequire(import.meta.url);
   const { parse } = require("parsec-web");
@@ -187,7 +201,8 @@ test("the types ship with it", async () => {
   assert.match(types, /export function parse\(html: string, options\?: ParseOptions \| null\): Document;/);
   assert.match(types, /selectFirst\(selector: string, options\?: SelectOptions \| null\): Node \| undefined;/);
   assert.match(types, /export interface SelectOptions \{/);
-  assert.match(types, /xpath\(expr: string\): XPathResult;/);
+  assert.match(types, /xpath\(expr: string, variables\?: XPathVariables \| null\): XPathResult;/);
+  assert.match(types, /export type XPathVariables = Record<string, string \| number \| boolean>;/);
   assert.match(types, /readonly span: Span \| undefined;/);
   assert.match(types, /export function parseBytes\(bytes: Uint8Array \| number\[\], options\?: ByteParseOptions \| null\): Document;/);
   assert.match(types, /export interface ByteParseOptions extends ParseOptions/);
