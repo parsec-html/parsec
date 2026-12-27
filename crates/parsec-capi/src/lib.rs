@@ -837,7 +837,8 @@ pub unsafe extern "C" fn parsec_shadow_host(
     unsafe { step(doc, node, Document::shadow_host) }
 }
 
-/// The `<slot>` the node is shown in, or `PARSEC_NO_NODE`.
+/// The `<slot>` the node is shown in, or `PARSEC_NO_NODE`. A slot in a
+/// closed shadow root counts, as in `parsec_shadow_root`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn parsec_assigned_slot(
     doc: *const parsec_document,

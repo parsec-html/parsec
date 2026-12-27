@@ -192,6 +192,10 @@ test("shadow roots", () => {
   const slot = empty.selectFirst("x-a").shadowRoot.selectFirst("slot");
   assert.deepEqual(slot.assignedNodes(), []);
   assert.deepEqual(slot.assignedNodes({ flatten: true }).map((n) => n.textContent), ["Untitled"]);
+  // Options are read for truthiness, as the DOM reads them, from either build.
+  assert.equal(slot.assignedNodes({ flatten: 1 }).length, 1);
+  assert.deepEqual(slot.assignedNodes({ flatten: null }), []);
+  assert.ok(host.getHTML({ serializableShadowRoots: 1 }).startsWith("<template"));
 
   assert.equal(host.getHTML(), host.innerHTML);
   assert.ok(!host.outerHTML.includes("<template"));

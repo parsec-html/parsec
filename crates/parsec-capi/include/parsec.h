@@ -30,8 +30,8 @@
  *   parsec_node_name, parsec_node_value, parsec_attr_get and the like)
  *   point into the document, are *len bytes long with no NUL after them,
  *   and stay valid until the document is next changed or freed. Owned
- *   ones (char *, from parsec_inner_html, parsec_outer_html and
- *   parsec_text) are copies, NUL-terminated, freed with
+ *   ones (char *, from parsec_inner_html, parsec_outer_html,
+ *   parsec_get_html and parsec_text) are copies, NUL-terminated, freed with
  *   parsec_string_free, once, and nothing else. Freeing a borrowed
  *   string, or an owned one twice, is undefined behaviour.
  * - Nothing panics into C. A bug in Parsec comes back as
@@ -507,7 +507,8 @@ parsec_node parsec_shadow_root(const parsec_document *doc, parsec_node node);
 // A shadow root's host element, or `PARSEC_NO_NODE` for any other node.
 parsec_node parsec_shadow_host(const parsec_document *doc, parsec_node node);
 
-// The `<slot>` the node is shown in, or `PARSEC_NO_NODE`.
+// The `<slot>` the node is shown in, or `PARSEC_NO_NODE`. A slot in a
+// closed shadow root counts, as in `parsec_shadow_root`.
 parsec_node parsec_assigned_slot(const parsec_document *doc, parsec_node node);
 
 // What a `<slot>` shows, as `assignedNodes()`: puts up to `cap` of them in

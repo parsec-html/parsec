@@ -74,7 +74,10 @@ A page's declarative shadow DOM is attached as browsers attach it, and
 the document's queries stay out of it, as `querySelector` does. Go in
 from the host: `host.shadowRoot.select(".price")`. `assignedNodes()`,
 `assignedSlot` and `getHTML({ serializableShadowRoots: true })` work as
-the DOM's do.
+the DOM's do, with two differences: `getHTML` has no `shadowRoots`
+option, and closed roots are read like open ones (`shadowRoot` and
+`assignedSlot` give them), since there are no page scripts to hide them
+from.
 
 ```js
 const doc = parse(html, { spans: true, errors: true });

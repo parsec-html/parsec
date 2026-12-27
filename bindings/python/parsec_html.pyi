@@ -174,7 +174,9 @@ class Node:
         assigned to it shows what that one shows."""
     @property
     def assigned_slot(self) -> Optional[Node]:
-        """The <slot> this node is shown in, or None."""
+        """The <slot> this node is shown in, or None. A slot in a closed
+        shadow root counts too, where the DOM would say None: Parsec has
+        no page scripts to hide it from."""
     def get_html(
         self,
         *,

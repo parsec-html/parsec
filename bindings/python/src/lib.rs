@@ -1399,7 +1399,8 @@ impl Node {
             .collect()
     }
 
-    /// The `<slot>` this node is shown in, or `None`.
+    /// The `<slot>` this node is shown in, or `None`. A slot in a closed
+    /// shadow root counts too, where the DOM would say `None`.
     #[getter]
     fn assigned_slot(&self, py: Python<'_>) -> Option<Node> {
         let id = self.p().read(py).assigned_slot(self.id);
@@ -1410,15 +1411,21 @@ impl Node {
     /// `serializable_shadow_roots` each shadow root declared serializable
     /// is written as the `<template shadowrootmode>` that makes it, and
     /// `shadow_roots` adds others. With neither it's `inner_html`.
-    #[pyo3(signature = (*, serializable_shadow_roots=false, shadow_roots=Vec::new()))]
+    #[pyo3(signature = (*, serializable_shadow_roots=false, shadow_roots=None))]
     fn get_html(
         &self,
         py: Python<'_>,
         serializable_shadow_roots: bool,
-        shadow_roots: Vec<PyRef<'_, Node>>,
+        shadow_roots: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<String> {
-        let mut roots = Vec::with_capacity(shadow_roots.len());
-        for root in &shadow_roots {
+        let mut roots = Vec::new();
+        for item in shadow_roots
+            .map(|s| s.try_iter())
+            .transpose()?
+            .into_iter()
+            .flatten()
+        {
+            let root = item?.extract::<PyRef<'_, Node>>()?;
             if !root.parser.is(&self.parser) {
                 return Err(PyValueError::new_err(
                     "shadow_roots must be from this node's document",

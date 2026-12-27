@@ -124,20 +124,33 @@ fn span(tree: &Tree, doc: &parsec::Document, r: Option<std::ops::Range<usize>>) 
     })
 }
 
+/// Whether an option object's `field` is set, read as the DOM reads a
+/// boolean option: by JavaScript truthiness, so `1` is on and `null` off,
+/// as the WebAssembly build reads it.
+fn option_set(options: Option<&Object<'_>>, field: &str) -> Result<bool> {
+    let Some(value) = options
+        .map(|o| o.get::<Unknown<'_>>(field))
+        .transpose()?
+        .flatten()
+    else {
+        return Ok(false);
+    };
+    // SAFETY: each cast is to the type get_type just reported.
+    Ok(match value.get_type()? {
+        ValueType::Undefined | ValueType::Null => false,
+        ValueType::Boolean => unsafe { value.cast::<bool>()? },
+        ValueType::Number => {
+            let n = unsafe { value.cast::<f64>()? };
+            n != 0.0 && !n.is_nan()
+        }
+        ValueType::String => !unsafe { value.cast::<String>()? }.is_empty(),
+        // shortcut: a BigInt is always on here, 0n too; napi builds
+        // without BigInt support can't tell 0n apart.
+        _ => true,
+    })
+}
+
 /// How to parse; the WebAssembly build's `ParseOptions`.
-/// How `assignedNodes` answers.
-#[napi(object)]
-pub struct AssignedNodesOptions {
-    pub flatten: Option<bool>,
-}
-
-/// What `getHTML` writes.
-#[napi(object)]
-pub struct GetHtmlOptions {
-    #[napi(js_name = "serializableShadowRoots")]
-    pub serializable_shadow_roots: Option<bool>,
-}
-
 #[napi(object)]
 pub struct ParseOptions {
     pub scripting: Option<bool>,
@@ -628,8 +641,8 @@ impl Node {
 
     /// What a `<slot>` shows, in order, as the DOM's `assignedNodes()`.
     #[napi(js_name = "assignedNodes", catch_unwind)]
-    pub fn assigned_nodes(&self, options: Option<AssignedNodesOptions>) -> Vec<Node> {
-        let flatten = options.and_then(|o| o.flatten).unwrap_or(false);
+    pub fn assigned_nodes(&self, options: Option<Object<'_>>) -> Result<Vec<Node>> {
+        let flatten = option_set(options.as_ref(), "flatten")?;
         let doc = self.doc.borrow();
         let ids = if flatten {
             doc.flattened_assigned_nodes(self.id)
@@ -637,15 +650,16 @@ impl Node {
             doc.assigned_nodes(self.id)
         };
         drop(doc);
-        ids.into_iter()
+        Ok(ids
+            .into_iter()
             .map(|id| Node {
                 doc: self.doc.clone(),
                 id,
             })
-            .collect()
+            .collect())
     }
 
-    /// The `<slot>` this node is shown in.
+    /// The `<slot>` this node is shown in; one in a closed root too.
     #[napi(getter, js_name = "assignedSlot", catch_unwind)]
     pub fn assigned_slot(&self) -> Maybe<Node> {
         let id = self.doc.borrow().assigned_slot(self.id);
@@ -654,14 +668,12 @@ impl Node {
 
     /// The contents as markup, as the DOM's `getHTML()`.
     #[napi(js_name = "getHTML", catch_unwind)]
-    pub fn get_html(&self, options: Option<GetHtmlOptions>) -> String {
+    pub fn get_html(&self, options: Option<Object<'_>>) -> Result<String> {
         let options = SerializeOptions {
-            serializable_shadow_roots: options
-                .and_then(|o| o.serializable_shadow_roots)
-                .unwrap_or(false),
+            serializable_shadow_roots: option_set(options.as_ref(), "serializableShadowRoots")?,
             ..SerializeOptions::default()
         };
-        self.doc.borrow().inner_html_with(self.id, &options)
+        Ok(self.doc.borrow().inner_html_with(self.id, &options))
     }
 
     #[napi(getter, js_name = "firstChild", catch_unwind)]

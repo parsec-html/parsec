@@ -657,7 +657,8 @@ impl Node {
             .collect()
     }
 
-    /// The `<slot>` this node is shown in.
+    /// The `<slot>` this node is shown in. A slot in a closed shadow root
+    /// counts too, where the DOM would give null.
     #[wasm_bindgen(getter, js_name = assignedSlot)]
     pub fn assigned_slot(&self) -> Option<Node> {
         let id = self.doc.borrow().assigned_slot(self.id);

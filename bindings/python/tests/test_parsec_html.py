@@ -591,3 +591,12 @@ def test_get_html_writes_shadow_roots_back():
     closed = HTMLParser('<x-a><template shadowrootmode="closed"><b>in</b></template></x-a>').css_first("x-a")
     assert "<b>" not in closed.get_html(serializable_shadow_roots=True)
     assert "<b>in</b>" in closed.get_html(shadow_roots=[closed.shadow_root])
+    # Any iterable, as the stub says.
+    assert "<b>in</b>" in closed.get_html(shadow_roots={closed.shadow_root})
+    assert "<b>in</b>" in closed.get_html(shadow_roots=(r for r in [closed.shadow_root]))
+
+
+def test_closed_roots_are_read_like_open_ones():
+    tree = HTMLParser('<x-a><template shadowrootmode="closed"><slot></slot></template><i>x</i></x-a>')
+    root = tree.css_first("x-a").shadow_root
+    assert tree.css_first("i").assigned_slot == root.css_first("slot")
