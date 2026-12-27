@@ -7,6 +7,16 @@ on:
   # The merge queue's run, on the pull request merged onto the latest main.
   merge_group:
   workflow_dispatch:
+  # macos.yml runs this every night with macos: true, which runs only the
+  # macOS jobs. GitHub's macOS runners are often too few to pick a job up
+  # at all ("not acquired by Runner of type hosted even after multiple
+  # attempts"), and a job left waiting two hours and cancelled turned the
+  # run red, and blocked pull requests, though nothing failed.
+  workflow_call:
+    inputs:
+      macos:
+        type: boolean
+        default: false
 
 # A new push to a pull request ends the run on its old commit. Runs on
 # main all finish: each one tests a commit that landed.
@@ -22,6 +32,7 @@ env:
 
 jobs:
   lint:
+    if: ${{ !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -77,6 +88,7 @@ jobs:
   # request's commits and description, and in the merge queue the commit
   # that will land.
   attribution:
+    if: ${{ !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -108,6 +120,7 @@ jobs:
           exit "$bad"
 
   bench:
+    if: ${{ !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -136,6 +149,7 @@ jobs:
   # database. Not a required check: a new advisory shouldn't block an
   # unrelated pull request, but it shows red until it's fixed.
   advisories:
+    if: ${{ !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -154,6 +168,7 @@ jobs:
   # Packaging them here also builds each package on its own against the
   # others, as crates.io will have them, as `cargo publish` would.
   reproducible:
+    if: ${{ !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -195,7 +210,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(inputs.macos && '["macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -246,7 +261,7 @@ jobs:
   # and the baseline changes only in a release pull request.
   conformance:
     needs: [test]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -270,14 +285,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-          - os: macos-latest
-            target: universal-apple-darwin
-            rust-targets: aarch64-apple-darwin, x86_64-apple-darwin
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
+        include: ${{ fromJSON(inputs.macos && '[{"os":"macos-latest","target":"universal-apple-darwin","rust-targets":"aarch64-apple-darwin, x86_64-apple-darwin"}]' || '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -306,6 +314,7 @@ jobs:
   # Rust's allocations go through malloc, so a document or string the API
   # fails to free shows up as a leak.
   capi-checks:
+    if: ${{ !inputs.macos }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

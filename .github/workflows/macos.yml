@@ -1,0 +1,23 @@
+name: macos
+
+# The macOS jobs of ci.yml and python.yml, every night and on demand. They
+# aren't in each push's run: GitHub's macOS runners are often too few to
+# pick a job up at all, and a job left waiting turned the run red, and
+# blocked pull requests, though nothing failed.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      macos: true
+  python:
+    uses: ./.github/workflows/python.yml
+    with:
+      macos: true
