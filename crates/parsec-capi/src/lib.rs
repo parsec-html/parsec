@@ -24,7 +24,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use encoding::{Encoding, Offsets, Parsed};
 use html::css::{MatchOptions, SelectorList};
-use html::{Document, Kind, NodeId, Ns, Options, ParseError};
+use html::{Document, Kind, NodeId, Ns, Options, ParseError, SerializeOptions};
 use js::data::{Found, page_state_in, script_type};
 use js::{
     DEFAULT_MAX_DEPTH, Diagnostic, EstreeOptions, Limits, LineIndex, RenderOptions, SourceType,
@@ -168,6 +168,11 @@ pub const PARSEC_SPANS: u32 = 2;
 /// Keep the parse errors the parser recovered from, for
 /// `parsec_errors_count` and `parsec_errors_get`.
 pub const PARSEC_ERRORS: u32 = 4;
+
+/// For `parsec_get_html`: write each shadow root declared serializable as
+/// the `<template shadowrootmode>` that makes it, as
+/// `getHTML({serializableShadowRoots: true})` does.
+pub const PARSEC_SERIALIZABLE_SHADOW_ROOTS: u32 = 1;
 
 /// A parse error the parser recovered from.
 #[repr(C)]
@@ -810,6 +815,74 @@ pub unsafe extern "C" fn parsec_parent(
     unsafe { step(doc, node, Document::parent) }
 }
 
+/// The element's shadow root, open or closed, or `PARSEC_NO_NODE`. Its
+/// type is `PARSEC_NODE_FRAGMENT`; select or evaluate XPath from it to
+/// read the shadow tree, which queries from the document don't enter.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parsec_shadow_root(
+    doc: *const parsec_document,
+    node: parsec_node,
+) -> parsec_node {
+    // SAFETY: passed on as given.
+    unsafe { step(doc, node, Document::shadow_root) }
+}
+
+/// A shadow root's host element, or `PARSEC_NO_NODE` for any other node.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parsec_shadow_host(
+    doc: *const parsec_document,
+    node: parsec_node,
+) -> parsec_node {
+    // SAFETY: passed on as given.
+    unsafe { step(doc, node, Document::shadow_host) }
+}
+
+/// The `<slot>` the node is shown in, or `PARSEC_NO_NODE`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parsec_assigned_slot(
+    doc: *const parsec_document,
+    node: parsec_node,
+) -> parsec_node {
+    // SAFETY: passed on as given.
+    unsafe { step(doc, node, Document::assigned_slot) }
+}
+
+/// What a `<slot>` shows, as `assignedNodes()`: puts up to `cap` of them in
+/// `out`, in order, and returns how many there are, which may be more. With
+/// `flatten`, a slot assigned to it shows what that one shows, and a slot
+/// with nothing assigned shows its own children. `out` may be NULL, to ask
+/// how many. 0 for a node that isn't a slot, or isn't in the document.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parsec_assigned_nodes(
+    doc: *const parsec_document,
+    slot: parsec_node,
+    flatten: bool,
+    out: *mut parsec_node,
+    cap: usize,
+) -> usize {
+    guard(0, || {
+        // SAFETY: NULL or a live document.
+        let Ok(d) = (unsafe { doc_ref(doc) }) else {
+            return 0;
+        };
+        let Some(n) = node_of(d, slot) else {
+            return 0;
+        };
+        let shown = if flatten {
+            d.flattened_assigned_nodes(n)
+        } else {
+            d.assigned_nodes(n)
+        };
+        if !out.is_null() {
+            for (i, &id) in shown.iter().take(cap).enumerate() {
+                // SAFETY: the caller gives room for `cap` nodes at `out`.
+                unsafe { out.add(i).write(id) };
+            }
+        }
+        shown.len()
+    })
+}
+
 /// The node's first child, or `PARSEC_NO_NODE`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn parsec_first_child(
@@ -1173,6 +1246,34 @@ pub unsafe extern "C" fn parsec_inner_html(
 ) -> *mut c_char {
     // SAFETY: passed on as given.
     unsafe { written(doc, node, len, Document::inner_html) }
+}
+
+/// The markup for the node's children, as `getHTML()` gives it: what
+/// `parsec_inner_html` gives with `flags` 0; with
+/// `PARSEC_SERIALIZABLE_SHADOW_ROOTS`, each shadow root declared
+/// serializable comes back as its `<template shadowrootmode>`. Yours to
+/// free, as `parsec_inner_html` says.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parsec_get_html(
+    doc: *const parsec_document,
+    node: parsec_node,
+    flags: u32,
+    len: *mut usize,
+) -> *mut c_char {
+    guard(ptr::null_mut(), || {
+        // SAFETY: NULL or a live document; `len` NULL or writable.
+        let Ok(d) = (unsafe { doc_ref(doc) }) else {
+            return ptr::null_mut();
+        };
+        let Some(n) = node_of(d, node) else {
+            return ptr::null_mut();
+        };
+        let options = SerializeOptions {
+            serializable_shadow_roots: flags & PARSEC_SERIALIZABLE_SHADOW_ROOTS != 0,
+            ..SerializeOptions::default()
+        };
+        unsafe { owned(&d.inner_html_with(n, &options), len) }
+    })
 }
 
 /// The markup for the node and its children, as `outerHTML` gives it; the

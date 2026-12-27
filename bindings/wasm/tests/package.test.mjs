@@ -168,6 +168,40 @@ test("xpath", () => {
   assert.throws(() => doc.xpath("//li["), /XPath/);
 });
 
+test("shadow roots", () => {
+  const doc = parse(
+    `<product-card><template shadowrootmode="open" shadowrootserializable>` +
+      `<h2><slot name="title">Untitled</slot></h2><p class="price">£24</p><slot></slot>` +
+      `</template><span slot="title">Steel kettle</span><span>In stock</span></product-card>`,
+  );
+  const host = doc.selectFirst("product-card");
+  assert.equal(doc.selectFirst(".price"), undefined);
+  const root = host.shadowRoot;
+  assert.equal(root.nodeType, 11);
+  assert.equal(root.selectFirst(".price").textContent, "£24");
+  assert.equal(root.xpath("string(//p)"), "£24");
+  assert.equal(root.host.nodeName, "PRODUCT-CARD");
+  assert.equal(host.host, undefined);
+  assert.equal(doc.selectFirst("span").shadowRoot, undefined);
+
+  const [named, rest] = root.select("slot");
+  assert.deepEqual(named.assignedNodes().map((n) => n.textContent), ["Steel kettle"]);
+  assert.deepEqual(rest.assignedNodes().map((n) => n.textContent), ["In stock"]);
+  assert.equal(doc.selectFirst("span").assignedSlot.getAttribute("name"), "title");
+  const empty = parse(`<x-a><template shadowrootmode="open"><slot>Untitled</slot></template></x-a>`);
+  const slot = empty.selectFirst("x-a").shadowRoot.selectFirst("slot");
+  assert.deepEqual(slot.assignedNodes(), []);
+  assert.deepEqual(slot.assignedNodes({ flatten: true }).map((n) => n.textContent), ["Untitled"]);
+
+  assert.equal(host.getHTML(), host.innerHTML);
+  assert.ok(!host.outerHTML.includes("<template"));
+  assert.ok(
+    host.getHTML({ serializableShadowRoots: true }).startsWith(
+      `<template shadowrootmode="open" shadowrootserializable="">`,
+    ),
+  );
+});
+
 test("CommonJS require works too", () => {
   const require = createRequire(import.meta.url);
   const { parse } = require("parsec-web");
@@ -188,6 +222,9 @@ test("the types ship with it", async () => {
   assert.match(types, /selectFirst\(selector: string, options\?: SelectOptions \| null\): Node \| undefined;/);
   assert.match(types, /export interface SelectOptions \{/);
   assert.match(types, /xpath\(expr: string\): XPathResult;/);
+  assert.match(types, /readonly shadowRoot: Node \| undefined;/);
+  assert.match(types, /assignedNodes\(options\?: AssignedNodesOptions \| null\): Node\[\];/);
+  assert.match(types, /getHTML\(options\?: GetHTMLOptions \| null\): string;/);
   assert.match(types, /readonly span: Span \| undefined;/);
   assert.match(types, /export function parseBytes\(bytes: Uint8Array \| number\[\], options\?: ByteParseOptions \| null\): Document;/);
   assert.match(types, /export interface ByteParseOptions extends ParseOptions/);

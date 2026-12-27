@@ -21,7 +21,7 @@ use std::rc::Rc;
 #[cfg(feature = "js")]
 pub use js::{JsParseOptions, page_state, parse_js};
 use parsec::css::{MatchOptions, SelectorList};
-use parsec::{AttrNs, Kind, NodeId, Ns, Options};
+use parsec::{AttrNs, Kind, NodeId, Ns, Options, SerializeOptions};
 use parsec_encoding::{Confidence, Encoding};
 use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath};
 use units::Units;
@@ -174,6 +174,20 @@ export interface SelectOptions {
  * boolean.
  */
 export type XPathResult = (Node | string)[] | string | number | boolean;
+
+/** How `assignedNodes` answers, as the DOM's `assignedNodes()` does. */
+export interface AssignedNodesOptions {
+    /** A slot assigned to this one shows what that one shows, and a slot
+     * with nothing assigned shows its own children. */
+    flatten?: boolean;
+}
+
+/** What `getHTML` writes, as the DOM's `getHTML()` does. */
+export interface GetHTMLOptions {
+    /** Write each shadow root declared serializable as the
+     * `<template shadowrootmode>` that makes it. */
+    serializableShadowRoots?: boolean;
+}
 "#;
 
 #[wasm_bindgen]
@@ -197,6 +211,18 @@ extern "C" {
     fn transport_encoding(this: &ByteParseOptions) -> Option<String>;
     #[wasm_bindgen(method, getter, js_name = defaultEncoding)]
     fn default_encoding(this: &ByteParseOptions) -> Option<String>;
+
+    /// A plain object, read with the getter below.
+    #[wasm_bindgen(typescript_type = "AssignedNodesOptions")]
+    pub type AssignedNodesOptions;
+    #[wasm_bindgen(method, getter)]
+    fn flatten(this: &AssignedNodesOptions) -> Option<bool>;
+
+    /// A plain object, read with the getter below.
+    #[wasm_bindgen(typescript_type = "GetHTMLOptions")]
+    pub type GetHTMLOptions;
+    #[wasm_bindgen(method, getter, js_name = serializableShadowRoots)]
+    fn serializable_shadow_roots(this: &GetHTMLOptions) -> Option<bool>;
 
     /// A plain object, read with the getter below.
     #[wasm_bindgen(typescript_type = "SelectOptions")]
@@ -596,6 +622,60 @@ impl Node {
     pub fn parent_node(&self) -> Option<Node> {
         let id = self.doc.borrow().parent(self.id);
         node(&self.doc, id)
+    }
+
+    /// The element's shadow root, open or closed, as a node to query from:
+    /// `host.shadowRoot.select(...)`. The document's own queries don't go
+    /// into shadow trees, as `querySelector` doesn't. Unlike the DOM's, a
+    /// closed root is given too: Parsec has no page scripts to hide it from.
+    #[wasm_bindgen(getter, js_name = shadowRoot)]
+    pub fn shadow_root(&self) -> Option<Node> {
+        let id = self.doc.borrow().shadow_root(self.id);
+        node(&self.doc, id)
+    }
+
+    /// A shadow root's host element; undefined for any other node.
+    #[wasm_bindgen(getter)]
+    pub fn host(&self) -> Option<Node> {
+        let id = self.doc.borrow().shadow_host(self.id);
+        node(&self.doc, id)
+    }
+
+    /// What a `<slot>` shows, in order, as the DOM's `assignedNodes()`.
+    #[wasm_bindgen(js_name = assignedNodes)]
+    pub fn assigned_nodes(&self, options: Option<AssignedNodesOptions>) -> Vec<Node> {
+        let flatten = options.and_then(|o| o.flatten()).unwrap_or(false);
+        let doc = self.doc.borrow();
+        let ids = if flatten {
+            doc.flattened_assigned_nodes(self.id)
+        } else {
+            doc.assigned_nodes(self.id)
+        };
+        drop(doc);
+        ids.into_iter()
+            .filter_map(|id| node(&self.doc, Some(id)))
+            .collect()
+    }
+
+    /// The `<slot>` this node is shown in.
+    #[wasm_bindgen(getter, js_name = assignedSlot)]
+    pub fn assigned_slot(&self) -> Option<Node> {
+        let id = self.doc.borrow().assigned_slot(self.id);
+        node(&self.doc, id)
+    }
+
+    /// The contents as markup, as the DOM's `getHTML()`: `innerHTML`,
+    /// unless `serializableShadowRoots` asks for the serializable shadow
+    /// roots too, each as the `<template shadowrootmode>` that makes it.
+    #[wasm_bindgen(js_name = getHTML)]
+    pub fn get_html(&self, options: Option<GetHTMLOptions>) -> String {
+        let options = SerializeOptions {
+            serializable_shadow_roots: options
+                .and_then(|o| o.serializable_shadow_roots())
+                .unwrap_or(false),
+            ..SerializeOptions::default()
+        };
+        self.doc.borrow().inner_html_with(self.id, &options)
     }
 
     #[wasm_bindgen(getter, js_name = firstChild)]

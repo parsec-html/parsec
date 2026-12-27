@@ -4,6 +4,23 @@ Every change people using Parsec would notice, newest first. Version
 numbers follow [Semantic Versioning](https://semver.org/); until 1.0, a
 minor release can break the API and a patch release won't.
 
+## Unreleased
+
+### Added
+
+- Shadow roots from Python, JavaScript and C, as Rust already had them
+  ([#288](https://github.com/parsec-html/parsec/issues/288)). A page's
+  declarative shadow trees were parsed in every binding, but only Rust
+  could reach one, so a web component's content was out of reach.
+  - Python: `Node.shadow_root`, `Node.host`, `Node.assigned_nodes(flatten=False)`,
+    `Node.assigned_slot` and `Node.get_html(serializable_shadow_roots=False, shadow_roots=())`.
+  - JavaScript, WebAssembly and native Node alike: `shadowRoot`, `host`,
+    `assignedNodes({ flatten })`, `assignedSlot` and
+    `getHTML({ serializableShadowRoots })`, named as the DOM names them.
+  - C: `parsec_shadow_root`, `parsec_shadow_host`, `parsec_assigned_slot`,
+    `parsec_assigned_nodes` and `parsec_get_html` with
+    `PARSEC_SERIALIZABLE_SHADOW_ROOTS`.
+
 ## 0.4.0 - 2026-12-21
 
 `parsec-js` reads `using` and `await using` declarations, the Explicit

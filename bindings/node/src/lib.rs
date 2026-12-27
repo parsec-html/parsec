@@ -21,7 +21,7 @@ use std::rc::Rc;
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 use parsec::css::{MatchOptions, SelectorList};
-use parsec::{AttrNs, Kind, NodeId, Ns, Options};
+use parsec::{AttrNs, Kind, NodeId, Ns, Options, SerializeOptions};
 use parsec_encoding::{Confidence, Encoding};
 use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath};
 use units::Units;
@@ -125,6 +125,19 @@ fn span(tree: &Tree, doc: &parsec::Document, r: Option<std::ops::Range<usize>>) 
 }
 
 /// How to parse; the WebAssembly build's `ParseOptions`.
+/// How `assignedNodes` answers.
+#[napi(object)]
+pub struct AssignedNodesOptions {
+    pub flatten: Option<bool>,
+}
+
+/// What `getHTML` writes.
+#[napi(object)]
+pub struct GetHtmlOptions {
+    #[napi(js_name = "serializableShadowRoots")]
+    pub serializable_shadow_roots: Option<bool>,
+}
+
 #[napi(object)]
 pub struct ParseOptions {
     pub scripting: Option<bool>,
@@ -597,6 +610,58 @@ impl Node {
     pub fn parent_node(&self) -> Maybe<Node> {
         let id = self.doc.borrow().parent(self.id);
         node(&self.doc, id)
+    }
+
+    /// The element's shadow root, open or closed, as a node to query from.
+    #[napi(getter, js_name = "shadowRoot", catch_unwind)]
+    pub fn shadow_root(&self) -> Maybe<Node> {
+        let id = self.doc.borrow().shadow_root(self.id);
+        node(&self.doc, id)
+    }
+
+    /// A shadow root's host element.
+    #[napi(getter, catch_unwind)]
+    pub fn host(&self) -> Maybe<Node> {
+        let id = self.doc.borrow().shadow_host(self.id);
+        node(&self.doc, id)
+    }
+
+    /// What a `<slot>` shows, in order, as the DOM's `assignedNodes()`.
+    #[napi(js_name = "assignedNodes", catch_unwind)]
+    pub fn assigned_nodes(&self, options: Option<AssignedNodesOptions>) -> Vec<Node> {
+        let flatten = options.and_then(|o| o.flatten).unwrap_or(false);
+        let doc = self.doc.borrow();
+        let ids = if flatten {
+            doc.flattened_assigned_nodes(self.id)
+        } else {
+            doc.assigned_nodes(self.id)
+        };
+        drop(doc);
+        ids.into_iter()
+            .map(|id| Node {
+                doc: self.doc.clone(),
+                id,
+            })
+            .collect()
+    }
+
+    /// The `<slot>` this node is shown in.
+    #[napi(getter, js_name = "assignedSlot", catch_unwind)]
+    pub fn assigned_slot(&self) -> Maybe<Node> {
+        let id = self.doc.borrow().assigned_slot(self.id);
+        node(&self.doc, id)
+    }
+
+    /// The contents as markup, as the DOM's `getHTML()`.
+    #[napi(js_name = "getHTML", catch_unwind)]
+    pub fn get_html(&self, options: Option<GetHtmlOptions>) -> String {
+        let options = SerializeOptions {
+            serializable_shadow_roots: options
+                .and_then(|o| o.serializable_shadow_roots)
+                .unwrap_or(false),
+            ..SerializeOptions::default()
+        };
+        self.doc.borrow().inner_html_with(self.id, &options)
     }
 
     #[napi(getter, js_name = "firstChild", catch_unwind)]

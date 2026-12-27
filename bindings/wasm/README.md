@@ -70,6 +70,12 @@ attributes as their values (`doc.xpath("//a/@href")` is an array of
 strings) and namespace nodes as their URIs, and `count()`, `string()` or `boolean()` give a number, a
 string or a boolean.
 
+A page's declarative shadow DOM is attached as browsers attach it, and
+the document's queries stay out of it, as `querySelector` does. Go in
+from the host: `host.shadowRoot.select(".price")`. `assignedNodes()`,
+`assignedSlot` and `getHTML({ serializableShadowRoots: true })` work as
+the DOM's do.
+
 ```js
 const doc = parse(html, { spans: true, errors: true });
 const a = doc.selectFirst("a");

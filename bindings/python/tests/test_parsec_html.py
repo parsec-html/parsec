@@ -544,3 +544,50 @@ def test_wheel_carries_the_licence_and_notice():
 
     files = {f.name for f in distribution("parsec-web").files or []}
     assert {"LICENSE", "NOTICE"} <= files
+
+
+SHADOW_PAGE = (
+    '<product-card><template shadowrootmode="open" shadowrootserializable>'
+    '<h2><slot name="title">Untitled</slot></h2><p class="price">£24</p><slot></slot>'
+    '</template><span slot="title">Steel kettle</span><span>In stock</span></product-card>'
+)
+
+
+def test_shadow_root_is_reached_from_its_host():
+    tree = HTMLParser(SHADOW_PAGE)
+    host = tree.css_first("product-card")
+    # The document's queries stay out, as querySelector does.
+    assert tree.css(".price") == []
+    root = host.shadow_root
+    assert root is not None
+    assert root.css_first(".price").text() == "£24"
+    assert [n.text() for n in root.xpath("//p")] == ["£24"]
+    assert root.host == host
+    assert host.host is None
+    assert tree.css_first("span").shadow_root is None
+
+
+def test_slots_say_what_they_show():
+    tree = HTMLParser(SHADOW_PAGE)
+    root = tree.css_first("product-card").shadow_root
+    named, default = root.css("slot")
+    assert [n.text() for n in named.assigned_nodes()] == ["Steel kettle"]
+    assert [n.text() for n in default.assigned_nodes()] == ["In stock"]
+    assert tree.css_first("span").assigned_slot == named
+    empty = HTMLParser('<x-a><template shadowrootmode="open"><slot>Untitled</slot></template></x-a>')
+    slot = empty.css_first("x-a").shadow_root.css_first("slot")
+    assert slot.assigned_nodes() == []
+    assert [n.text() for n in slot.assigned_nodes(flatten=True)] == ["Untitled"]
+
+
+def test_get_html_writes_shadow_roots_back():
+    tree = HTMLParser(SHADOW_PAGE)
+    host = tree.css_first("product-card")
+    assert "<template" not in host.html
+    assert host.get_html() == host.inner_html
+    written = host.get_html(serializable_shadow_roots=True)
+    assert written.startswith('<template shadowrootmode="open" shadowrootserializable="">')
+    assert written.endswith('</template><span slot="title">Steel kettle</span><span>In stock</span>')
+    closed = HTMLParser('<x-a><template shadowrootmode="closed"><b>in</b></template></x-a>').css_first("x-a")
+    assert "<b>" not in closed.get_html(serializable_shadow_roots=True)
+    assert "<b>in</b>" in closed.get_html(shadow_roots=[closed.shadow_root])

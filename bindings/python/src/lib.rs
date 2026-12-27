@@ -22,7 +22,7 @@ use std::sync::{Arc, Mutex, PoisonError, RwLock, RwLockReadGuard, RwLockWriteGua
 use std::time::Duration;
 
 use parsec::css::{MatchOptions, MatchTimeout, SelectorList};
-use parsec::{AttrNs, Document, Kind, NodeId, Ns, Options, ParseError};
+use parsec::{AttrNs, Document, Kind, NodeId, Ns, Options, ParseError, SerializeOptions};
 use parsec_encoding::{ByteParser, Confidence, Encoding};
 use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath, XValue};
 use pyo3::exceptions::{PyKeyError, PyTimeoutError, PyTypeError, PyValueError};
@@ -1266,8 +1266,8 @@ impl Node {
     }
 
     /// The node and its contents as markup, as `outerHTML`.
-    #[getter]
-    fn html(&self, py: Python<'_>) -> String {
+    #[getter(html)]
+    fn outer_html(&self, py: Python<'_>) -> String {
         self.p().read(py).outer_html(self.id)
     }
 
@@ -1364,6 +1364,74 @@ impl Node {
             .filter(|&p| doc.kind(p) != Kind::Fragment);
         drop(doc);
         self.at(py, parent)
+    }
+
+    /// The element's shadow root, open or closed, as a node to query from:
+    /// `host.shadow_root.css(...)`. `None` for an element without one.
+    #[getter]
+    fn shadow_root(&self, py: Python<'_>) -> Option<Node> {
+        let id = self.p().read(py).shadow_root(self.id);
+        self.at(py, id)
+    }
+
+    /// A shadow root's host element; `None` for any other node.
+    #[getter]
+    fn host(&self, py: Python<'_>) -> Option<Node> {
+        let id = self.p().read(py).shadow_host(self.id);
+        self.at(py, id)
+    }
+
+    /// The nodes a `<slot>` shows, in order: its assigned nodes, as
+    /// `slot.assignedNodes()`. With `flatten`, a slot assigned to it is
+    /// replaced by what that one shows, and a slot with nothing assigned
+    /// shows its own children, as `assignedNodes({flatten: true})`.
+    #[pyo3(signature = (flatten=false))]
+    fn assigned_nodes(&self, py: Python<'_>, flatten: bool) -> Vec<Node> {
+        let doc = self.p().read(py);
+        let ids = if flatten {
+            doc.flattened_assigned_nodes(self.id)
+        } else {
+            doc.assigned_nodes(self.id)
+        };
+        drop(doc);
+        ids.into_iter()
+            .map(|id| node(py, &self.parser, id))
+            .collect()
+    }
+
+    /// The `<slot>` this node is shown in, or `None`.
+    #[getter]
+    fn assigned_slot(&self, py: Python<'_>) -> Option<Node> {
+        let id = self.p().read(py).assigned_slot(self.id);
+        self.at(py, id)
+    }
+
+    /// The contents as markup, as `getHTML()`: with
+    /// `serializable_shadow_roots` each shadow root declared serializable
+    /// is written as the `<template shadowrootmode>` that makes it, and
+    /// `shadow_roots` adds others. With neither it's `inner_html`.
+    #[pyo3(signature = (*, serializable_shadow_roots=false, shadow_roots=Vec::new()))]
+    fn get_html(
+        &self,
+        py: Python<'_>,
+        serializable_shadow_roots: bool,
+        shadow_roots: Vec<PyRef<'_, Node>>,
+    ) -> PyResult<String> {
+        let mut roots = Vec::with_capacity(shadow_roots.len());
+        for root in &shadow_roots {
+            if !root.parser.is(&self.parser) {
+                return Err(PyValueError::new_err(
+                    "shadow_roots must be from this node's document",
+                ));
+            }
+            roots.push(root.id);
+        }
+        let options = SerializeOptions {
+            serializable_shadow_roots,
+            shadow_roots: roots,
+            ..SerializeOptions::default()
+        };
+        Ok(self.p().read(py).inner_html_with(self.id, &options))
     }
 
     /// The next sibling, text and comments included.
