@@ -3746,7 +3746,7 @@ impl Sink for TreeBuilder {
         }));
         // Only a void element or a foreign one may close itself.
         if self.errors && tag.self_closing && !self.acknowledged {
-            self.err("non-void-element-with-trailing-solidus");
+            self.err("non-void-html-element-start-tag-with-trailing-solidus");
         }
         self.switch.take()
     }

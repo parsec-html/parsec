@@ -1875,7 +1875,10 @@ impl<'a> Tokenizer<'a> {
                                 self.state = State::AfterProcessingInstructionTarget;
                             }
                         }
-                        Some(_) => self.pi_to_comment(),
+                        Some(_) => {
+                            self.error(sink, "invalid-processing-instruction-target", self.pos);
+                            self.pi_to_comment();
+                        }
                     }
                 }
                 State::AfterProcessingInstructionTarget => match self.byte() {

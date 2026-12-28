@@ -403,6 +403,14 @@
     "scripting": false
   },
   {
+    "code": "invalid-processing-instruction-target",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-processing-instruction-target",
+    "example": "<?a!>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
     "code": "missing-attribute-value",
     "standard": true,
     "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-attribute-value",
@@ -531,9 +539,9 @@
     "scripting": false
   },
   {
-    "code": "non-void-element-with-trailing-solidus",
-    "standard": false,
-    "spec": null,
+    "code": "non-void-html-element-start-tag-with-trailing-solidus",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-non-void-html-element-start-tag-with-trailing-solidus",
     "example": "<s/>",
     "fragment": {
       "namespace": "math",
