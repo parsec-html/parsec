@@ -51,7 +51,7 @@ real web.
 
 XPath 1.0 has its own crate too, `parsec-xpath`, and `parsec-web` is
 the one most people install: HTML, CSS, encodings, URLs and XPath
-together. Everything in the table is released, in 0.4.0. Those counts
+together. Everything in the table is released, in 0.4.1. Those counts
 come from the 35 suites Parsec runs; the
 [standards page](https://parsec.tools/standards/) has all of them,
 679,730 passing tests in all, with what each one skips and why.
