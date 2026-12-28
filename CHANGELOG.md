@@ -4,7 +4,12 @@ Every change people using Parsec would notice, newest first. Version
 numbers follow [Semantic Versioning](https://semver.org/); until 1.0, a
 minor release can break the API and a patch release won't.
 
-## Unreleased
+## 0.4.1 - 2026-12-28
+
+Two things the Rust API had and the other languages didn't: XPath
+`$variables` from JavaScript and C, and a page's shadow roots from
+Python, JavaScript and C. Both only add; code written for 0.4.0 builds
+and behaves as before.
 
 ### Added
 
@@ -29,6 +34,13 @@ minor release can break the API and a patch release won't.
   - C: `parsec_shadow_root`, `parsec_shadow_host`, `parsec_assigned_slot`,
     `parsec_assigned_nodes` and `parsec_get_html` with
     `PARSEC_SERIALIZABLE_SHADOW_ROOTS`.
+
+- `conformance/diagnostics.json` lists every parse error the HTML
+  parser reports, 111 codes, each with a link to the HTML Standard where
+  it has one and a minimal input that reports it; a test keeps it in
+  step with the parser ([#285](https://github.com/parsec-html/parsec/pull/285)).
+  [Diagnostics](https://docs.parsec.tools/reference/diagnostics/) is
+  the page made from it.
 
 ## 0.4.0 - 2026-12-21
 

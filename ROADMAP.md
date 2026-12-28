@@ -500,7 +500,9 @@ crates.io, PyPI and npm
 `parsec-web`. 0.3.1, also in November 2026, adds no API: CSS syntax and
 decoding without the HTML tree, and a faster `parsec-js`. 0.4.0, in December 2026,
 adds `using` and `await using` declarations, and with them two variants
-of `parsec_js::ast::VarKind`, its one break.
+of `parsec_js::ast::VarKind`, its one break. 0.4.1 adds without
+breaking: XPath `$variables` from JavaScript and C, and shadow roots
+from Python, JavaScript and C.
 
 ## Not planned
 
