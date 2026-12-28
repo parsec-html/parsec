@@ -17,6 +17,18 @@ minor release can break the API and a patch release won't.
   `parsec_xpath_variable`; `parsec_xpath_evaluate` is unchanged. A
   variable the expression uses and isn't given is an error with the
   same message as Python's.
+- Shadow roots from Python, JavaScript and C, as Rust already had them
+  ([#288](https://github.com/parsec-html/parsec/issues/288)). A page's
+  declarative shadow trees were parsed in every binding, but only Rust
+  could reach one, so a web component's content was out of reach.
+  - Python: `Node.shadow_root`, `Node.host`, `Node.assigned_nodes(flatten=False)`,
+    `Node.assigned_slot` and `Node.get_html(serializable_shadow_roots=False, shadow_roots=())`.
+  - JavaScript, WebAssembly and native Node alike: `shadowRoot`, `host`,
+    `assignedNodes({ flatten })`, `assignedSlot` and
+    `getHTML({ serializableShadowRoots })`, named as the DOM names them.
+  - C: `parsec_shadow_root`, `parsec_shadow_host`, `parsec_assigned_slot`,
+    `parsec_assigned_nodes` and `parsec_get_html` with
+    `PARSEC_SERIALIZABLE_SHADOW_ROOTS`.
 
 ## 0.4.0 - 2026-12-21
 

@@ -22,7 +22,7 @@ use std::rc::Rc;
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 use parsec::css::{MatchOptions, SelectorList};
-use parsec::{AttrNs, Kind, NodeId, Ns, Options};
+use parsec::{AttrNs, Kind, NodeId, Ns, Options, SerializeOptions};
 use parsec_encoding::{Confidence, Encoding};
 use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath, XValue};
 use units::Units;
@@ -145,6 +145,32 @@ fn span(tree: &Tree, doc: &parsec::Document, r: Option<std::ops::Range<usize>>) 
         end: tree.out(r.end),
         line: line as u32,
         column: column as u32,
+    })
+}
+
+/// Whether an option object's `field` is set, read as the DOM reads a
+/// boolean option: by JavaScript truthiness, so `1` is on and `null` off,
+/// as the WebAssembly build reads it.
+fn option_set(options: Option<&Object<'_>>, field: &str) -> Result<bool> {
+    let Some(value) = options
+        .map(|o| o.get::<Unknown<'_>>(field))
+        .transpose()?
+        .flatten()
+    else {
+        return Ok(false);
+    };
+    // SAFETY: each cast is to the type get_type just reported.
+    Ok(match value.get_type()? {
+        ValueType::Undefined | ValueType::Null => false,
+        ValueType::Boolean => unsafe { value.cast::<bool>()? },
+        ValueType::Number => {
+            let n = unsafe { value.cast::<f64>()? };
+            n != 0.0 && !n.is_nan()
+        }
+        ValueType::String => !unsafe { value.cast::<String>()? }.is_empty(),
+        // shortcut: a BigInt is always on here, 0n too; napi builds
+        // without BigInt support can't tell 0n apart.
+        _ => true,
     })
 }
 
@@ -626,6 +652,57 @@ impl Node {
     pub fn parent_node(&self) -> Maybe<Node> {
         let id = self.doc.borrow().parent(self.id);
         node(&self.doc, id)
+    }
+
+    /// The element's shadow root, open or closed, as a node to query from.
+    #[napi(getter, js_name = "shadowRoot", catch_unwind)]
+    pub fn shadow_root(&self) -> Maybe<Node> {
+        let id = self.doc.borrow().shadow_root(self.id);
+        node(&self.doc, id)
+    }
+
+    /// A shadow root's host element.
+    #[napi(getter, catch_unwind)]
+    pub fn host(&self) -> Maybe<Node> {
+        let id = self.doc.borrow().shadow_host(self.id);
+        node(&self.doc, id)
+    }
+
+    /// What a `<slot>` shows, in order, as the DOM's `assignedNodes()`.
+    #[napi(js_name = "assignedNodes", catch_unwind)]
+    pub fn assigned_nodes(&self, options: Option<Object<'_>>) -> Result<Vec<Node>> {
+        let flatten = option_set(options.as_ref(), "flatten")?;
+        let doc = self.doc.borrow();
+        let ids = if flatten {
+            doc.flattened_assigned_nodes(self.id)
+        } else {
+            doc.assigned_nodes(self.id)
+        };
+        drop(doc);
+        Ok(ids
+            .into_iter()
+            .map(|id| Node {
+                doc: self.doc.clone(),
+                id,
+            })
+            .collect())
+    }
+
+    /// The `<slot>` this node is shown in; one in a closed root too.
+    #[napi(getter, js_name = "assignedSlot", catch_unwind)]
+    pub fn assigned_slot(&self) -> Maybe<Node> {
+        let id = self.doc.borrow().assigned_slot(self.id);
+        node(&self.doc, id)
+    }
+
+    /// The contents as markup, as the DOM's `getHTML()`.
+    #[napi(js_name = "getHTML", catch_unwind)]
+    pub fn get_html(&self, options: Option<Object<'_>>) -> Result<String> {
+        let options = SerializeOptions {
+            serializable_shadow_roots: option_set(options.as_ref(), "serializableShadowRoots")?,
+            ..SerializeOptions::default()
+        };
+        Ok(self.doc.borrow().inner_html_with(self.id, &options))
     }
 
     #[napi(getter, js_name = "firstChild", catch_unwind)]

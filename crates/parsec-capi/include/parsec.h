@@ -30,8 +30,8 @@
  *   parsec_node_name, parsec_node_value, parsec_attr_get and the like)
  *   point into the document, are *len bytes long with no NUL after them,
  *   and stay valid until the document is next changed or freed. Owned
- *   ones (char *, from parsec_inner_html, parsec_outer_html and
- *   parsec_text) are copies, NUL-terminated, freed with
+ *   ones (char *, from parsec_inner_html, parsec_outer_html,
+ *   parsec_get_html and parsec_text) are copies, NUL-terminated, freed with
  *   parsec_string_free, once, and nothing else. Freeing a borrowed
  *   string, or an owned one twice, is undefined behaviour.
  * - Nothing panics into C. A bug in Parsec comes back as
@@ -80,6 +80,11 @@
 // Keep the parse errors the parser recovered from, for
 // `parsec_errors_count` and `parsec_errors_get`.
 #define PARSEC_ERRORS 4
+
+// For `parsec_get_html`: write each shadow root declared serializable as
+// the `<template shadowrootmode>` that makes it, as
+// `getHTML({serializableShadowRoots: true})` does.
+#define PARSEC_SERIALIZABLE_SHADOW_ROOTS 1
 
 // What `parsec_xpath_result_item` gives as the attribute index of an item
 // that's a node rather than an attribute.
@@ -510,6 +515,29 @@ parsec_node parsec_root(void);
 // that's been removed, detached or not yet inserted.
 parsec_node parsec_parent(const parsec_document *doc, parsec_node node);
 
+// The element's shadow root, open or closed, or `PARSEC_NO_NODE`. Its
+// type is `PARSEC_NODE_FRAGMENT`; select or evaluate XPath from it to
+// read the shadow tree, which queries from the document don't enter.
+parsec_node parsec_shadow_root(const parsec_document *doc, parsec_node node);
+
+// A shadow root's host element, or `PARSEC_NO_NODE` for any other node.
+parsec_node parsec_shadow_host(const parsec_document *doc, parsec_node node);
+
+// The `<slot>` the node is shown in, or `PARSEC_NO_NODE`. A slot in a
+// closed shadow root counts, as in `parsec_shadow_root`.
+parsec_node parsec_assigned_slot(const parsec_document *doc, parsec_node node);
+
+// What a `<slot>` shows, as `assignedNodes()`: puts up to `cap` of them in
+// `out`, in order, and returns how many there are, which may be more. With
+// `flatten`, a slot assigned to it shows what that one shows, and a slot
+// with nothing assigned shows its own children. `out` may be NULL, to ask
+// how many. 0 for a node that isn't a slot, or isn't in the document.
+size_t parsec_assigned_nodes(const parsec_document *doc,
+                             parsec_node slot,
+                             bool flatten,
+                             parsec_node *out,
+                             size_t cap);
+
 // The node's first child, or `PARSEC_NO_NODE`.
 parsec_node parsec_first_child(const parsec_document *doc, parsec_node node);
 
@@ -608,6 +636,13 @@ parsec_status parsec_attr_remove(parsec_document *doc,
 // isn't NULL), and freed with `parsec_string_free`. NULL if `node` isn't
 // in the document.
 char *parsec_inner_html(const parsec_document *doc, parsec_node node, size_t *len);
+
+// The markup for the node's children, as `getHTML()` gives it: what
+// `parsec_inner_html` gives with `flags` 0; with
+// `PARSEC_SERIALIZABLE_SHADOW_ROOTS`, each shadow root declared
+// serializable comes back as its `<template shadowrootmode>`. Yours to
+// free, as `parsec_inner_html` says.
+char *parsec_get_html(const parsec_document *doc, parsec_node node, uint32_t flags, size_t *len);
 
 // The markup for the node and its children, as `outerHTML` gives it; the
 // whole page for the root. Yours to free, as `parsec_inner_html` says.

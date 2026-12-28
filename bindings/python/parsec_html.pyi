@@ -161,6 +161,33 @@ class Node:
     @property
     def parent(self) -> Optional[Node]: ...
     @property
+    def shadow_root(self) -> Optional[Node]:
+        """The element's shadow root, open or closed, as a node to query
+        from: host.shadow_root.css(...). The document's own css() and
+        xpath() don't go into shadow trees, as querySelector doesn't."""
+    @property
+    def host(self) -> Optional[Node]:
+        """A shadow root's host element; None for any other node."""
+    def assigned_nodes(self, flatten: bool = False) -> list[Node]:
+        """What a <slot> shows, as slot.assignedNodes(). With flatten, a
+        slot with nothing assigned shows its own children, and a slot
+        assigned to it shows what that one shows."""
+    @property
+    def assigned_slot(self) -> Optional[Node]:
+        """The <slot> this node is shown in, or None. A slot in a closed
+        shadow root counts too, where the DOM would say None: Parsec has
+        no page scripts to hide it from."""
+    def get_html(
+        self,
+        *,
+        serializable_shadow_roots: bool = False,
+        shadow_roots: Iterable[Node] = (),
+    ) -> str:
+        """The contents as markup, as getHTML(): with
+        serializable_shadow_roots, each shadow root declared serializable
+        comes back as its <template shadowrootmode>; shadow_roots adds
+        others. With neither it's inner_html."""
+    @property
     def next(self) -> Optional[Node]: ...
     @property
     def prev(self) -> Optional[Node]: ...

@@ -51,8 +51,8 @@ header = """
  *   parsec_node_name, parsec_node_value, parsec_attr_get and the like)
  *   point into the document, are *len bytes long with no NUL after them,
  *   and stay valid until the document is next changed or freed. Owned
- *   ones (char *, from parsec_inner_html, parsec_outer_html and
- *   parsec_text) are copies, NUL-terminated, freed with
+ *   ones (char *, from parsec_inner_html, parsec_outer_html,
+ *   parsec_get_html and parsec_text) are copies, NUL-terminated, freed with
  *   parsec_string_free, once, and nothing else. Freeing a borrowed
  *   string, or an owned one twice, is undefined behaviour.
  * - Nothing panics into C. A bug in Parsec comes back as

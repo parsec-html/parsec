@@ -1199,6 +1199,59 @@ static void javascript_pages(const char *dir) {
     printf("JavaScript pages: page state read from each\n");
 }
 
+/* Shadow roots: reached from the host, never from the document's queries. */
+static void shadow_roots(void) {
+    const char *html = "<product-card><template shadowrootmode=\"open\" shadowrootserializable>"
+                       "<h2><slot name=\"title\">Untitled</slot></h2><p class=\"price\">x</p><slot></slot>"
+                       "</template><span slot=\"title\">Kettle</span><span>In stock</span></product-card>";
+    parsec_document *doc = NULL;
+    CHECK(parsec_parse(html, strlen(html), 0, &doc) == PARSEC_OK);
+    size_t len = 0;
+    parsec_selector *card = compile("product-card"), *price = compile(".price"),
+                    *slot = compile("slot"), *span = compile("span");
+    parsec_node host = parsec_select_first(doc, card, parsec_root());
+    CHECK(parsec_select_first(doc, price, parsec_root()) == PARSEC_NO_NODE);
+    parsec_node root = parsec_shadow_root(doc, host);
+    CHECK(root != PARSEC_NO_NODE && parsec_node_type(doc, root) == PARSEC_NODE_FRAGMENT);
+    CHECK(parsec_select_first(doc, price, root) != PARSEC_NO_NODE);
+    CHECK(parsec_shadow_host(doc, root) == host);
+    CHECK(parsec_shadow_host(doc, host) == PARSEC_NO_NODE);
+    CHECK(parsec_shadow_root(doc, root) == PARSEC_NO_NODE);
+
+    parsec_node named = parsec_select_first(doc, slot, root);
+    parsec_node title = parsec_select_first(doc, span, parsec_root());
+    parsec_node shown[4] = {0};
+    CHECK(parsec_assigned_nodes(doc, named, false, shown, 4) == 1 && shown[0] == title);
+    CHECK(parsec_assigned_slot(doc, title) == named);
+    /* The count comes back whatever fits, so NULL with 0 asks how many. */
+    const char *fallback = "<x-a><template shadowrootmode=\"open\"><slot>a<b>b</b></slot></template></x-a>";
+    parsec_document *empty = NULL;
+    CHECK(parsec_parse(fallback, strlen(fallback), 0, &empty) == PARSEC_OK);
+    parsec_selector *xa = compile("x-a");
+    parsec_node fs = parsec_select_first(empty, slot, parsec_shadow_root(empty, parsec_select_first(empty, xa, parsec_root())));
+    CHECK(parsec_assigned_nodes(empty, fs, false, NULL, 0) == 0);
+    CHECK(parsec_assigned_nodes(empty, fs, true, NULL, 0) == 2);
+    CHECK(parsec_assigned_nodes(empty, fs, true, shown, 1) == 2 && parsec_node_type(empty, shown[0]) == PARSEC_NODE_TEXT);
+    CHECK(parsec_assigned_nodes(empty, fs, true, NULL, 3) == 2);
+    parsec_document_free(empty);
+    parsec_selector_free(xa);
+
+    char *plain = parsec_get_html(doc, host, 0, &len);
+    char *inner = parsec_inner_html(doc, host, NULL);
+    CHECK(strcmp(plain, inner) == 0 && strstr(plain, "<template") == NULL);
+    char *written = parsec_get_html(doc, host, PARSEC_SERIALIZABLE_SHADOW_ROOTS, &len);
+    CHECK(strncmp(written, "<template shadowrootmode=\"open\" shadowrootserializable=\"\">", 57) == 0);
+    CHECK(len == strlen(written));
+    parsec_string_free(plain);
+    parsec_string_free(inner);
+    parsec_string_free(written);
+    parsec_selector_free(card);
+    parsec_selector_free(price);
+    parsec_selector_free(slot);
+    parsec_selector_free(span);
+    parsec_document_free(doc);
+}
+
 /* $variables: bound, never written into the expression. */
 static void xpath_variables(void) {
     const char *html = "<dl><dt>it's \"quoted\"</dt><dd>yes</dd><dt>n</dt><dd>2</dd></dl>";
@@ -1252,6 +1305,7 @@ int main(void) {
     select_limits();
     syntax_errors();
     xpath();
+    shadow_roots();
     xpath_variables();
     bytes_and_encodings();
     javascript();
