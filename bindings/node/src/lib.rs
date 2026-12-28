@@ -16,6 +16,7 @@ mod units;
 pub mod xml;
 
 use std::cell::{Ref, RefCell, RefMut};
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use napi::bindgen_prelude::*;
@@ -23,7 +24,7 @@ use napi_derive::napi;
 use parsec::css::{MatchOptions, SelectorList};
 use parsec::{AttrNs, Kind, NodeId, Ns, Options, SerializeOptions};
 use parsec_encoding::{Confidence, Encoding};
-use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath};
+use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath, XValue};
 use units::Units;
 
 type Shared = Rc<Tree>;
@@ -38,6 +39,29 @@ fn maybe<T>(value: Option<T>) -> Maybe<T> {
 
 fn error(message: impl std::fmt::Display) -> Error {
     Error::from_reason(message.to_string())
+}
+
+/// Values for an XPath expression's `$variables`, by name.
+type XPathVariables<'a> = HashMap<String, Unknown<'a>>;
+
+/// `$variables` for an XPath evaluation, as the WebAssembly build reads them.
+fn variables(given: Option<XPathVariables<'_>>) -> Result<Vec<(String, XValue)>> {
+    let mut out = Vec::new();
+    for (name, v) in given.into_iter().flatten() {
+        // SAFETY: each cast is to the type get_type just reported.
+        let value = match v.get_type()? {
+            ValueType::Boolean => XValue::Bool(unsafe { v.cast::<bool>()? }),
+            ValueType::Number => XValue::Num(unsafe { v.cast::<f64>()? }),
+            ValueType::String => XValue::Str(unsafe { v.cast::<String>()? }),
+            _ => {
+                return Err(error(format!(
+                    "${name}: an XPath variable is a string, a number or a boolean"
+                )));
+            }
+        };
+        out.push((name, value));
+    }
+    Ok(out)
 }
 
 /// A document and the XPath index of it as it is, which the first query
@@ -569,10 +593,15 @@ impl Document {
             .collect()
     }
 
-    /// Runs an XPath 1.0 expression over the document.
+    /// Runs an XPath 1.0 expression over the document, with `variables`
+    /// for its `$variables`.
     #[napi(catch_unwind)]
-    pub fn xpath(&self, expr: String) -> Result<XPathResult> {
-        self.root().xpath(expr)
+    pub fn xpath(
+        &self,
+        expr: String,
+        variables: Option<XPathVariables<'_>>,
+    ) -> Result<XPathResult> {
+        self.root().xpath(expr, variables)
     }
 }
 
@@ -752,15 +781,21 @@ impl Node {
         Ok(node(&self.doc, id))
     }
 
-    /// Runs an XPath 1.0 expression with this node as the context.
+    /// Runs an XPath 1.0 expression with this node as the context, with
+    /// `variables` for its `$variables`.
     #[napi(catch_unwind)]
-    pub fn xpath(&self, expr: String) -> Result<XPathResult> {
+    pub fn xpath(
+        &self,
+        expr: String,
+        variables: Option<XPathVariables<'_>>,
+    ) -> Result<XPathResult> {
         let compiled = XPath::new(&expr).map_err(error)?;
+        let variables = self::variables(variables)?;
         let index = self.doc.index();
         let doc = self.doc.borrow();
         let view = Doc::html(&doc, &index);
         let value = compiled
-            .evaluate(view, self.id, &[], &[], &NoExtensions)
+            .evaluate(view, self.id, &variables, &[], &NoExtensions)
             .map_err(error)?;
         Ok(match value {
             Value::Nodes(items) => Either4::A(

@@ -185,6 +185,22 @@ typedef struct {
 // What `parsec_xpath_result_type` returns; 0 is a NULL result.
 typedef uint32_t parsec_xpath_type;
 
+// A value for an XPath expression's `$name`, for
+// `parsec_xpath_evaluate_with`.
+typedef struct {
+  // The name without the `$`, `name_len` bytes of UTF-8.
+  const char *name;
+  size_t name_len;
+  // `PARSEC_XPATH_STRING`, `PARSEC_XPATH_NUMBER` or
+  // `PARSEC_XPATH_BOOLEAN`: which of the three below is the value.
+  parsec_xpath_type type;
+  // A string, `string_len` bytes of UTF-8; NULL with 0 is "".
+  const char *string;
+  size_t string_len;
+  double number;
+  bool boolean;
+} parsec_xpath_variable;
+
 // How `parsec_js_parse` parses. NULL in its place is all zeros.
 typedef struct {
   // 0, or `PARSEC_JS_MODULE`.
@@ -811,7 +827,8 @@ void parsec_xpath_free(parsec_xpath *xpath);
 
 // Evaluates `xpath` with `context` as the context node (`parsec_root()`
 // for the whole document) and puts the result in `*out`. Errors as
-// `parsec_xpath_compile`; on any error `*out` is NULL.
+// `parsec_xpath_compile`; on any error `*out` is NULL. An expression with
+// `$variables` needs `parsec_xpath_evaluate_with`.
 //
 // The first query after a change indexes the document, which takes about
 // as long as a pass over it; later ones reuse the index. Like any read,
@@ -821,6 +838,21 @@ parsec_status parsec_xpath_evaluate(const parsec_document *doc,
                                     parsec_node context,
                                     parsec_xpath_result **out,
                                     char **message);
+
+// `parsec_xpath_evaluate` with values for the expression's
+// `$variables`: `count` of them at `variables`, which may be NULL when
+// `count` is 0. Bind a value this way rather than writing it into the
+// expression, where a quote in it would end the string. A variable the
+// expression uses and isn't given fails with `PARSEC_ERR_XPATH`; a
+// `type` that isn't one of the three fails with `PARSEC_ERR_INVALID`.
+// When a name is given twice, the last one counts.
+parsec_status parsec_xpath_evaluate_with(const parsec_document *doc,
+                                         const parsec_xpath *xpath,
+                                         parsec_node context,
+                                         const parsec_xpath_variable *variables,
+                                         size_t count,
+                                         parsec_xpath_result **out,
+                                         char **message);
 
 // Frees an XPath result. NULL is fine and does nothing.
 void parsec_xpath_result_free(parsec_xpath_result *result);

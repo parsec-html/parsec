@@ -1252,6 +1252,46 @@ static void shadow_roots(void) {
     parsec_document_free(doc);
 }
 
+/* $variables: bound, never written into the expression. */
+static void xpath_variables(void) {
+    const char *html = "<dl><dt>it's \"quoted\"</dt><dd>yes</dd><dt>n</dt><dd>2</dd></dl>";
+    parsec_document *doc = NULL;
+    CHECK(parsec_parse(html, strlen(html), 0, &doc) == PARSEC_OK);
+    size_t len = 0;
+    const char *label = "it's \"quoted\"";
+    parsec_xpath_variable vars[] = {
+        {"label", 5, PARSEC_XPATH_STRING, label, strlen(label), 0, false},
+        {"n", 1, PARSEC_XPATH_NUMBER, NULL, 0, 2, false},
+        {"on", 2, PARSEC_XPATH_BOOLEAN, NULL, 0, 0, true},
+    };
+    const char *expr = "concat(//dt[.=$label]/following-sibling::dd[1], count(//dd[.=$n]), $on)";
+    parsec_xpath *x = NULL;
+    parsec_xpath_result *r = NULL;
+    CHECK(parsec_xpath_compile(expr, strlen(expr), &x, NULL) == PARSEC_OK);
+    CHECK(parsec_xpath_evaluate_with(doc, x, parsec_root(), vars, 3, &r, NULL) == PARSEC_OK);
+    CHECK(is(parsec_xpath_result_string(r, &len), &len, "yes1true"));
+    parsec_xpath_result_free(r);
+
+    /* One the expression uses and isn't given fails as Python's does. */
+    char *message = NULL;
+    CHECK(parsec_xpath_evaluate_with(doc, x, parsec_root(), vars, 1, &r, &message) == PARSEC_ERR_XPATH);
+    CHECK(r == NULL && strstr(message, "no value given for $n") != NULL);
+    parsec_string_free(message);
+    /* parsec_xpath_evaluate is the same with no variables. */
+    CHECK(parsec_xpath_evaluate(doc, x, parsec_root(), &r, NULL) == PARSEC_ERR_XPATH && r == NULL);
+    /* NULL with a count of 0 is no variables; NULL with more is refused, as is an unknown type. */
+    CHECK(parsec_xpath_evaluate_with(doc, x, parsec_root(), NULL, 2, &r, NULL) == PARSEC_ERR_NULL);
+    parsec_xpath_variable bad = {"n", 1, PARSEC_XPATH_NODES, NULL, 0, 0, false};
+    CHECK(parsec_xpath_evaluate_with(doc, x, parsec_root(), &bad, 1, &r, NULL) == PARSEC_ERR_INVALID && r == NULL);
+    parsec_xpath_free(x);
+    CHECK(parsec_xpath_compile("count(//dd)", 11, &x, NULL) == PARSEC_OK);
+    CHECK(parsec_xpath_evaluate_with(doc, x, parsec_root(), NULL, 0, &r, NULL) == PARSEC_OK);
+    CHECK(parsec_xpath_result_number(r) == 2.0);
+    parsec_xpath_result_free(r);
+    parsec_xpath_free(x);
+    parsec_document_free(doc);
+}
+
 int main(void) {
     parse_select_read();
     edit_and_serialize();
@@ -1266,6 +1306,7 @@ int main(void) {
     syntax_errors();
     xpath();
     shadow_roots();
+    xpath_variables();
     bytes_and_encodings();
     javascript();
 #ifdef JS_PAGES

@@ -29,7 +29,7 @@ use js::data::{Found, page_state_in, script_type};
 use js::{
     DEFAULT_MAX_DEPTH, Diagnostic, EstreeOptions, Limits, LineIndex, RenderOptions, SourceType,
 };
-use xpath::{Doc, Index, Item, NoExtensions, Value, XPath};
+use xpath::{Doc, Index, Item, NoExtensions, Value, XPath, XValue};
 
 mod xml_api;
 pub use xml_api::*;
@@ -1878,7 +1878,8 @@ pub unsafe extern "C" fn parsec_xpath_free(xpath: *mut parsec_xpath) {
 
 /// Evaluates `xpath` with `context` as the context node (`parsec_root()`
 /// for the whole document) and puts the result in `*out`. Errors as
-/// `parsec_xpath_compile`; on any error `*out` is NULL.
+/// `parsec_xpath_compile`; on any error `*out` is NULL. An expression with
+/// `$variables` needs `parsec_xpath_evaluate_with`.
 ///
 /// The first query after a change indexes the document, which takes about
 /// as long as a pass over it; later ones reuse the index. Like any read,
@@ -1891,6 +1892,44 @@ pub unsafe extern "C" fn parsec_xpath_evaluate(
     out: *mut *mut parsec_xpath_result,
     message: *mut *mut c_char,
 ) -> parsec_status {
+    // SAFETY: the caller's pointers, passed on as they came.
+    unsafe { parsec_xpath_evaluate_with(doc, xpath, context, ptr::null(), 0, out, message) }
+}
+
+/// A value for an XPath expression's `$name`, for
+/// `parsec_xpath_evaluate_with`.
+#[repr(C)]
+pub struct parsec_xpath_variable {
+    /// The name without the `$`, `name_len` bytes of UTF-8.
+    pub name: *const c_char,
+    pub name_len: usize,
+    /// `PARSEC_XPATH_STRING`, `PARSEC_XPATH_NUMBER` or
+    /// `PARSEC_XPATH_BOOLEAN`: which of the three below is the value.
+    pub r#type: parsec_xpath_type,
+    /// A string, `string_len` bytes of UTF-8; NULL with 0 is "".
+    pub string: *const c_char,
+    pub string_len: usize,
+    pub number: f64,
+    pub boolean: bool,
+}
+
+/// `parsec_xpath_evaluate` with values for the expression's
+/// `$variables`: `count` of them at `variables`, which may be NULL when
+/// `count` is 0. Bind a value this way rather than writing it into the
+/// expression, where a quote in it would end the string. A variable the
+/// expression uses and isn't given fails with `PARSEC_ERR_XPATH`; a
+/// `type` that isn't one of the three fails with `PARSEC_ERR_INVALID`.
+/// When a name is given twice, the last one counts.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parsec_xpath_evaluate_with(
+    doc: *const parsec_document,
+    xpath: *const parsec_xpath,
+    context: parsec_node,
+    variables: *const parsec_xpath_variable,
+    count: usize,
+    out: *mut *mut parsec_xpath_result,
+    message: *mut *mut c_char,
+) -> parsec_status {
     guard(PARSEC_ERR_PANIC, || {
         status((|| {
             // SAFETY: NULL or live handles; out pointers NULL or writable.
@@ -1898,6 +1937,31 @@ pub unsafe extern "C" fn parsec_xpath_evaluate(
             let out = unsafe { clear(out)? };
             let d = unsafe { doc.as_ref() }.ok_or(PARSEC_ERR_NULL)?;
             let x = unsafe { xpath.as_ref() }.ok_or(PARSEC_ERR_NULL)?;
+            let given: &[parsec_xpath_variable] = match count {
+                0 => &[],
+                _ if variables.is_null() => return Err(PARSEC_ERR_NULL),
+                // SAFETY: non-NULL, and the caller says `count` are there.
+                _ => unsafe { std::slice::from_raw_parts(variables, count) },
+            };
+            let mut bound = Vec::with_capacity(given.len());
+            for v in given {
+                // SAFETY: each string is the caller's pointer and length.
+                let name = unsafe { text(v.name, v.name_len)? }.into_owned();
+                let value = match v.r#type {
+                    PARSEC_XPATH_STRING => {
+                        XValue::Str(unsafe { text(v.string, v.string_len)? }.into_owned())
+                    }
+                    PARSEC_XPATH_NUMBER => XValue::Num(v.number),
+                    PARSEC_XPATH_BOOLEAN => XValue::Bool(v.boolean),
+                    _ => return Err(PARSEC_ERR_INVALID),
+                };
+                bound.push((name, value));
+            }
+            // The last of a name counts, so drop the earlier ones.
+            let mut seen = std::collections::HashSet::new();
+            bound.reverse();
+            bound.retain(|(name, _)| seen.insert(name.clone()));
+            bound.reverse();
             let context = node(&d.doc, context)?;
             if d.doc.is_removed(context) {
                 return Err(PARSEC_ERR_REMOVED);
@@ -1912,8 +1976,14 @@ pub unsafe extern "C" fn parsec_xpath_evaluate(
                 Index::build(&d.doc, &roots)
             });
             let value =
-                x.0.evaluate(Doc::html(&d.doc, index), context, &[], &[], &NoExtensions)
-                    .map_err(|e| unsafe { xpath_failed(&e, message) })?;
+                x.0.evaluate(
+                    Doc::html(&d.doc, index),
+                    context,
+                    &bound,
+                    &[],
+                    &NoExtensions,
+                )
+                .map_err(|e| unsafe { xpath_failed(&e, message) })?;
             let result = match value {
                 Value::Nodes(items) => parsec_xpath_result::Nodes(
                     items

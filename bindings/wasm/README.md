@@ -69,6 +69,9 @@ XPath is 1.0. `doc.xpath("//li")` gives an array of nodes, with
 attributes as their values (`doc.xpath("//a/@href")` is an array of
 strings) and namespace nodes as their URIs, and `count()`, `string()` or `boolean()` give a number, a
 string or a boolean.
+A second argument binds `$variables`, so a value never has to be written
+into the expression, where a quote in it would end the string:
+`doc.xpath("//dt[.=$label]", { label })`.
 
 A page's declarative shadow DOM is attached as browsers attach it, and
 the document's queries stay out of it, as `querySelector` does. Go in

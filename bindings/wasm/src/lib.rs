@@ -23,7 +23,7 @@ pub use js::{JsParseOptions, page_state, parse_js};
 use parsec::css::{MatchOptions, SelectorList};
 use parsec::{AttrNs, Kind, NodeId, Ns, Options, SerializeOptions};
 use parsec_encoding::{Confidence, Encoding};
-use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath};
+use parsec_xpath::{Doc, Index, Item, NoExtensions, Value, XPath, XValue};
 use units::Units;
 use wasm_bindgen::prelude::*;
 #[cfg(feature = "xml")]
@@ -188,6 +188,14 @@ export interface GetHTMLOptions {
      * `<template shadowrootmode>` that makes it. */
     serializableShadowRoots?: boolean;
 }
+
+/**
+ * Values for an XPath expression's `$variables`, by name without the `$`:
+ * `doc.xpath("//dt[.=$label]", { label })`. Bind a value rather than
+ * writing it into the expression, where a quote in it would end the
+ * string.
+ */
+export type XPathVariables = Record<string, string | number | boolean>;
 "#;
 
 #[wasm_bindgen]
@@ -229,6 +237,39 @@ extern "C" {
     pub type SelectOptions;
     #[wasm_bindgen(method, getter, js_name = maxSteps)]
     fn max_steps(this: &SelectOptions) -> Option<f64>;
+
+    /// A plain object of variable values, read with the two below.
+    #[wasm_bindgen(typescript_type = "XPathVariables")]
+    pub type XPathVariables;
+    #[wasm_bindgen(js_namespace = Object, js_name = keys)]
+    fn object_keys(object: &XPathVariables) -> Vec<String>;
+    #[wasm_bindgen(js_namespace = Reflect, js_name = get)]
+    fn reflect_get(object: &XPathVariables, key: &str) -> JsValue;
+}
+
+/// `$variables` for an XPath evaluation, from a plain object.
+fn variables(given: Option<&XPathVariables>) -> Result<Vec<(String, XValue)>, JsError> {
+    let Some(object) = given else {
+        return Ok(Vec::new());
+    };
+    object_keys(object)
+        .into_iter()
+        .map(|name| {
+            let v = reflect_get(object, &name);
+            let value = if let Some(b) = v.as_bool() {
+                XValue::Bool(b)
+            } else if let Some(n) = v.as_f64() {
+                XValue::Num(n)
+            } else if let Some(s) = v.as_string() {
+                XValue::Str(s)
+            } else {
+                return Err(JsError::new(&format!(
+                    "${name}: an XPath variable is a string, a number or a boolean"
+                )));
+            };
+            Ok((name, value))
+        })
+        .collect()
 }
 
 /// A parsed document or fragment.
@@ -564,10 +605,11 @@ impl Document {
             .collect()
     }
 
-    /// Runs an XPath 1.0 expression over the document.
+    /// Runs an XPath 1.0 expression over the document, with `variables`
+    /// for its `$variables`.
     #[wasm_bindgen(unchecked_return_type = "XPathResult")]
-    pub fn xpath(&self, expr: &str) -> Result<JsValue, JsError> {
-        self.root().xpath(expr)
+    pub fn xpath(&self, expr: &str, variables: Option<XPathVariables>) -> Result<JsValue, JsError> {
+        self.root().xpath(expr, variables)
     }
 }
 
@@ -764,15 +806,17 @@ impl Node {
     /// Runs an XPath 1.0 expression with this node as the context. A
     /// node-set comes back as an array in document order, with attributes
     /// as their values and namespace nodes as their URIs; names match
-    /// lowercase, as lxml matches HTML.
+    /// lowercase, as lxml matches HTML. `variables` gives values for its
+    /// `$variables`; one it uses and doesn't give is an error.
     #[wasm_bindgen(unchecked_return_type = "XPathResult")]
-    pub fn xpath(&self, expr: &str) -> Result<JsValue, JsError> {
+    pub fn xpath(&self, expr: &str, variables: Option<XPathVariables>) -> Result<JsValue, JsError> {
         let compiled = XPath::new(expr).map_err(|e| JsError::new(&e.to_string()))?;
+        let variables = self::variables(variables.as_ref())?;
         let index = self.doc.index();
         let doc = self.doc.borrow();
         let view = Doc::html(&doc, &index);
         let value = compiled
-            .evaluate(view, self.id, &[], &[], &NoExtensions)
+            .evaluate(view, self.id, &variables, &[], &NoExtensions)
             .map_err(|e| JsError::new(&e.to_string()))?;
         Ok(match value {
             Value::Nodes(items) => items
