@@ -4,6 +4,25 @@ Every change people using Parsec would notice, newest first. Version
 numbers follow [Semantic Versioning](https://semver.org/); until 1.0, a
 minor release can break the API and a patch release won't.
 
+## Unreleased
+
+### Added
+
+- `invalid-processing-instruction-target`, the HTML Standard's error for
+  a processing instruction whose target holds a character other than an
+  ASCII alphanumeric, `-` or `_` (`<?a!>`). The input became a comment,
+  as the Standard says, but nothing was reported
+  ([#286](https://github.com/parsec-html/parsec/issues/286)).
+
+### Changed
+
+- A non-void HTML start tag ending in `/>` (`<div/>`) reports the
+  Standard's `non-void-html-element-start-tag-with-trailing-solidus`
+  rather than html5lib's older `non-void-element-with-trailing-solidus`.
+  Code matching on the old name needs the new one. With these two,
+  Parsec reports 51 of the Standard's 52 parse errors by name; the last,
+  `surrogate-in-input-stream`, can't occur in a Rust `&str`.
+
 ## 0.4.1 - 2026-12-28
 
 Two things the Rust API had and the other languages didn't: XPath
