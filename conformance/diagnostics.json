@@ -1,0 +1,911 @@
+[
+  {
+    "code": "abrupt-closing-of-empty-comment",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment",
+    "example": "<!-->",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "abrupt-doctype-public-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-public-identifier",
+    "example": "<!DOCTYPEl PUBLIC\">",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "abrupt-doctype-system-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-system-identifier",
+    "example": "<!DOCTYPEl PUBLIC\"\"\">",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "absence-of-digits-in-numeric-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference",
+    "example": "&#",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "adoption-agency-1.2",
+    "standard": false,
+    "spec": null,
+    "example": "<p><b><p></b>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "adoption-agency-1.3",
+    "standard": false,
+    "spec": null,
+    "example": "<a><p><a>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "adoption-agency-4.4",
+    "standard": false,
+    "spec": null,
+    "example": "<a><table><a>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "cdata-in-html-content",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-cdata-in-html-content",
+    "example": "<![CDATA[",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "char-in-head-noscript",
+    "standard": false,
+    "spec": null,
+    "example": "<head><noscript><",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "character-reference-outside-unicode-range",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range",
+    "example": "&#x110000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "control-character-in-input-stream",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-in-input-stream",
+    "example": "\u000b",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "control-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-control-character-reference",
+    "example": "&#8",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "disallowed-processing-instruction-target",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-disallowed-processing-instruction-target",
+    "example": "<?xml ",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "duplicate-attribute",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-duplicate-attribute",
+    "example": "<h a=b a",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "end-tag-after-implied-root",
+    "standard": false,
+    "spec": null,
+    "example": "<!><html></m>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "end-tag-too-early",
+    "standard": false,
+    "spec": null,
+    "example": "<li><m><li>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "end-tag-too-early-ignored",
+    "standard": false,
+    "spec": null,
+    "example": "<form><v></form>",
+    "fragment": {
+      "namespace": "html",
+      "element": "template"
+    },
+    "scripting": false
+  },
+  {
+    "code": "end-tag-with-attributes",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-attributes",
+    "example": "</t d>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "end-tag-with-trailing-solidus",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-end-tag-with-trailing-solidus",
+    "example": "</t/>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-before-tag-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-before-tag-name",
+    "example": "<",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-cdata",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-cdata",
+    "example": "<svg><![CDATA[",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-comment",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-comment",
+    "example": "<!--",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-doctype",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-doctype",
+    "example": "<!DOCTYPE",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<n><frameset>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-head-noscript",
+    "standard": false,
+    "spec": null,
+    "example": "<head><noscript>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-processing-instruction",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-processing-instruction",
+    "example": "<?",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-script-html-comment-like-text",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-script-html-comment-like-text",
+    "example": "<script><!--",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-tag",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-eof-in-tag",
+    "example": "<T",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "eof-in-template",
+    "standard": false,
+    "spec": null,
+    "example": "<template>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-closing-tag-but-got-eof",
+    "standard": false,
+    "spec": null,
+    "example": "<a>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-doctype-but-got-chars",
+    "standard": false,
+    "spec": null,
+    "example": "Z",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-doctype-but-got-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "</n>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-doctype-but-got-eof",
+    "standard": false,
+    "spec": null,
+    "example": "",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-doctype-but-got-start-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<p>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-eof-but-got-char",
+    "standard": false,
+    "spec": null,
+    "example": "</html>b",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-eof-but-got-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "</html></e>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-eof-but-got-start-tag",
+    "standard": false,
+    "spec": null,
+    "example": "</html><p>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-named-closing-tag-but-got-eof",
+    "standard": false,
+    "spec": null,
+    "example": "<script>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "expected-one-end-tag-but-got-another",
+    "standard": false,
+    "spec": null,
+    "example": "<m></body>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "foster-parenting-character",
+    "standard": false,
+    "spec": null,
+    "example": "<table><",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "foster-parenting-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<table></p>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "foster-parenting-start-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<table><a>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "incorrectly-closed-comment",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-closed-comment",
+    "example": "<!----!>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "incorrectly-opened-comment",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-incorrectly-opened-comment",
+    "example": "<!",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "invalid-character-sequence-after-doctype-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-character-sequence-after-doctype-name",
+    "example": "<!DOCTYPEo t",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "invalid-codepoint-in-body",
+    "standard": false,
+    "spec": null,
+    "example": "\u0000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "invalid-codepoint-in-foreign-content",
+    "standard": false,
+    "spec": null,
+    "example": "<svg>\u0000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "invalid-codepoint-in-table-text",
+    "standard": false,
+    "spec": null,
+    "example": "<table>\u0000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "invalid-first-character-of-processing-instruction-target",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-processing-instruction-target",
+    "example": "<?1",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "invalid-first-character-of-tag-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-invalid-first-character-of-tag-name",
+    "example": "<\u0000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-attribute-value",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-attribute-value",
+    "example": "<a a=>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-doctype-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-name",
+    "example": "<!DOCTYPE>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-doctype-public-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-public-identifier",
+    "example": "<!DOCTYPEo pUbLIc>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-doctype-system-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-doctype-system-identifier",
+    "example": "<!DOCTYPEo sYstEM>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-end-tag-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-end-tag-name",
+    "example": "</>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-quote-before-doctype-public-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-public-identifier",
+    "example": "<!DOCTYPEo pUbLIcg",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-quote-before-doctype-system-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-quote-before-doctype-system-identifier",
+    "example": "<!DOCTYPEo sYstEMg",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-semicolon-after-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-semicolon-after-character-reference",
+    "example": "&gt",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-whitespace-after-doctype-public-keyword",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-public-keyword",
+    "example": "<!DOCTYPEL PUBLIC\"",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-whitespace-after-doctype-system-keyword",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-after-doctype-system-keyword",
+    "example": "<!DOCTYPEa SYSTEM\"",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-whitespace-before-doctype-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-before-doctype-name",
+    "example": "<!DOCTYPEo",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-whitespace-between-attributes",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-attributes",
+    "example": "<h a=''d",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "missing-whitespace-between-doctype-public-and-system-identifiers",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-missing-whitespace-between-doctype-public-and-system-identifiers",
+    "example": "<!DOCTYPEL PUBLIC\"\"\"",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "nested-comment",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-nested-comment",
+    "example": "<!--<!--x",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "no-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<template><col></col>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "non-html-root",
+    "standard": false,
+    "spec": null,
+    "example": "><html>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "non-void-element-with-trailing-solidus",
+    "standard": false,
+    "spec": null,
+    "example": "<s/>",
+    "fragment": {
+      "namespace": "math",
+      "element": "ms"
+    },
+    "scripting": false
+  },
+  {
+    "code": "noncharacter-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-character-reference",
+    "example": "&#xFFFE",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "noncharacter-in-input-stream",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-noncharacter-in-input-stream",
+    "example": "﷑",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "null-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-null-character-reference",
+    "example": "&#0",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "surrogate-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-surrogate-character-reference",
+    "example": "&#xD800",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "two-heads-are-not-better-than-one",
+    "standard": false,
+    "spec": null,
+    "example": "<!><META><HEAD>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-cell-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<table><td><n><td>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-cell-in-table-body",
+    "standard": false,
+    "spec": null,
+    "example": "<table><td>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-char-after-body",
+    "standard": false,
+    "spec": null,
+    "example": "</body>X",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-char-after-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<l><frameset></frameset>e",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-char-in-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<Y><frameset>s",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-character-after-doctype-system-identifier",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-after-doctype-system-identifier",
+    "example": "<!DOCTYPEa PUBLIC''''\u0000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-character-in-attribute-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-attribute-name",
+    "example": "<d <",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-character-in-colgroup",
+    "standard": false,
+    "spec": null,
+    "example": "<template><col>>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-character-in-unquoted-attribute-value",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-character-in-unquoted-attribute-value",
+    "example": "<v o=`",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-doctype",
+    "standard": false,
+    "spec": null,
+    "example": "><!DOCTYPE",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "5</b>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-after-body",
+    "standard": false,
+    "spec": null,
+    "example": "</body></r>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-after-body-innerhtml",
+    "standard": false,
+    "spec": null,
+    "example": "</html>",
+    "fragment": {
+      "namespace": "html",
+      "element": "html"
+    },
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-after-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<!><frameset></frameset></g>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-before-html",
+    "standard": false,
+    "spec": null,
+    "example": "</n>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-in-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<frameset></e>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-in-table-body",
+    "standard": false,
+    "spec": null,
+    "example": "<table><tbody></thead>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-in-table-row",
+    "standard": false,
+    "spec": null,
+    "example": "<table><tr></col>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-end-tag-treated-as",
+    "standard": false,
+    "spec": null,
+    "example": "</br>",
+    "fragment": {
+      "namespace": "html",
+      "element": "div"
+    },
+    "scripting": false
+  },
+  {
+    "code": "unexpected-equals-sign-before-attribute-name",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-equals-sign-before-attribute-name",
+    "example": "<a =",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-form-in-table",
+    "standard": false,
+    "spec": null,
+    "example": "<table><form>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-frameset-in-frameset-innerhtml",
+    "standard": false,
+    "spec": null,
+    "example": "</frameset>",
+    "fragment": {
+      "namespace": "html",
+      "element": "frameset"
+    },
+    "scripting": false
+  },
+  {
+    "code": "unexpected-hidden-input-in-table",
+    "standard": false,
+    "spec": null,
+    "example": "<table><input type=hidden>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-html-element-in-foreign-content",
+    "standard": false,
+    "spec": null,
+    "example": "<svg><font size>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-inhead-noscript-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<head><noscript><r>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-input-in-select",
+    "standard": false,
+    "spec": null,
+    "example": "<select><input>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-null-character",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-null-character",
+    "example": "\u0000",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-select-in-select",
+    "standard": false,
+    "spec": null,
+    "example": "<select><select>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-solidus-in-tag",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unexpected-solidus-in-tag",
+    "example": "<t/ ",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<frameset>",
+    "fragment": {
+      "namespace": "svg",
+      "element": "desc"
+    },
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-after-body",
+    "standard": false,
+    "spec": null,
+    "example": "</body><t>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-after-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<!><frameset></frameset><g>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-ignored",
+    "standard": false,
+    "spec": null,
+    "example": "<head>",
+    "fragment": {
+      "namespace": "svg",
+      "element": "desc"
+    },
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-implies-end-tag",
+    "standard": false,
+    "spec": null,
+    "example": "<a><a>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-in-frameset",
+    "standard": false,
+    "spec": null,
+    "example": "<frameset><e>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-out-of-my-head",
+    "standard": false,
+    "spec": null,
+    "example": "<head></head><template>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unexpected-start-tag-treated-as",
+    "standard": false,
+    "spec": null,
+    "example": "<image>",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unknown-doctype",
+    "standard": false,
+    "spec": null,
+    "example": "<!DOCTYPE",
+    "fragment": null,
+    "scripting": false
+  },
+  {
+    "code": "unknown-named-character-reference",
+    "standard": true,
+    "spec": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-unknown-named-character-reference",
+    "example": "&m;",
+    "fragment": null,
+    "scripting": false
+  }
+]
